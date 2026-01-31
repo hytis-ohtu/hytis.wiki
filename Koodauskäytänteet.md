@@ -1,4 +1,3 @@
-# Koodauskäytänteet
 
 ## Git-käytännöt
 
