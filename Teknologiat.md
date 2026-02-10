@@ -1,7 +1,6 @@
-
 ### Frontend
 
-- **[React](https://react.dev/) + [Vite](https://vitejs.dev/)** - Käyttöliittymä ja build-työkalu
+- **[React](https://react.dev/)** + **[Vite](https://vitejs.dev/)** - Käyttöliittymä ja build-työkalu
 - **[Vitest](https://vitest.dev/)** - Testit
 
 ### Backend
