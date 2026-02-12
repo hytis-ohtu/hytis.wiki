@@ -1,0 +1,1 @@
+[Arkkitehtuuri](https://github.com/hytis-ohtu/hytis/wiki/Arkkitehtuuri)
