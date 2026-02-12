@@ -1,7 +1,7 @@
 # Arkkitehtuuri
 
 ## Openshift
-Openshift on kubernetespohjainen konttipalvelu. HYTiS toimii tietotekniikkakeskuksen hallinnoimalla klusterilla. 
+Openshift on kubernetespohjainen konttipalvelu. HYTiS toimii tietotekniikkakeskuksen hallinnoimalla klusterilla. Openshift deployment koostuu podeista. Podien määrä on muutettavissa. Jos podi kaatuu, se käynnistyy uudestaan omatoimisesti. 
 ### Hakemistot
  Kaikki Openshiftiin liittyvät tiedostot ovat `manifest/` kansion alla
  - `deployment.yaml` päätiedosto mikä luo deploymentin minkä sisällä itse sovellus on
