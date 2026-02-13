@@ -11,3 +11,27 @@ Openshift on kubernetespohjainen konttipalvelu. HYTiS toimii tietotekniikkakesku
 
 ## Actions-workflow
 Repositoryn actions workflow käynnistyy jos käyttäjä pushaa main-branchille tai tekee pull-requestin tai luo releasen. Se ensin pyörittää testit ja lintterit samaan aikaan erikseen frontend ja backend kansioille. Sen jälkeen se buildaa ja pushaa docker imagen. Jos kyseessä oli push tai pull request, tulee imagelle tagi `:staging` kun taas releasen julkaisemisessa tagi on `:release`
+
+## Backend
+
+### Teknologiat
+- Node.js
+- Express
+- Passport
+- Redis
+
+### Hakemistorakenne
+ - `src/` Sovelluksen juurikansio, joka sisältää päälogiikan ja käynnistystiedoston
+   - `config/` Sisältää sovelluksen konfiguraatiotiedostot
+     - `environmentConfig.ts` Sisältää sovelluksen keskeiset ympäristömuuttujat
+     - `oidcConfig.ts` Määrittää Passport-kirjaston käyttämään OpenID Connectia (OIDC) kirjautumisen todentamiseen
+     - `sessionConfig.ts` Määrittää session-middlewaren ja Passport-session käsittelyn
+   - `data/`
+   - `middleware/` 
+     - `mockAuth.ts` Luo väliaikaisen käyttäjän kehitysympäristössä. Mahdollistaa todentamisen testaamisen ilman oikeaa yliopiston kirjautumista.
+   - `models/`
+   - `routes/` Sisältää sovelluksen HTTP-reittien määrittelystä vastaavat tiedostot
+     - `authRoutes.ts` Sisältää todentamisroutet kirjautumiseen
+   - `types/` Sisältää Typescriptin tyyppien määrittelystä vastaavat tiedostot
+     - `express.ts` Määrittää tyypit Expressin Request- ja User-objekteille
+   - `tests/` Sisältää yksikkö- ja integraatiotestit
