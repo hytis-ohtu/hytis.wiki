@@ -35,3 +35,38 @@ Repositoryn actions workflow käynnistyy jos käyttäjä pushaa main-branchille 
    - `types/` Sisältää Typescriptin tyyppien määrittelystä vastaavat tiedostot
      - `express.ts` Määrittää tyypit Expressin Request- ja User-objekteille
    - `tests/` Sisältää yksikkö- ja integraatiotestit
+
+## Frontend
+
+### Teknologiat
+
+- **React 19**
+- **TypeScript 5**
+- **Vite 7**
+- **Axios**
+- **SVGR**
+- **ESLint & Prettier** 
+### Frontend hakemistorakenne
+
+```
+frontend/
+├── src/
+│   ├── assets/          # Staattiset kuvat (SVG)
+│   ├── components/       # UI-komponentit
+│   │   ├── MainView.tsx        # Pääikkunanäkymä
+│   │   ├── MainView.css         # Tyylit pääikkunalle
+│   │   └── AuthProvider.tsx     # Autentikaation tilanhallinta
+│   ├── contexts/        # React Context -tilat
+│   │   └── AuthContext.ts      # Auth-contextin ja useAuth-hookin määrittelyt
+│   ├── services/        # API-palvelut (backend-kutsut)
+│   │   ├── authService.ts        # Autentikaatio (login, logout, session check)
+│   │   ├── pingService.ts       # Backend yhteys
+│   │   └── roomsService.ts     # Huoneiden hallinta
+│   ├── types/           # TypeScript-tyypit
+│   │   └── auth.ts              # UserData ja AuthContextType-rajaukset
+│   ├── constants.ts      # Konstetit (API-URL)
+│   ├── App.tsx          # Pääsovellus, AuthProvider-wrapper
+│   └── main.tsx         # Sovelluksen sisääntulopiste
+├── package.json         # Riippuvuudet ja skriptit
+└── vite-env.d.ts      # Vite-ympäristömuuttujat
+```
