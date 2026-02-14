@@ -60,7 +60,7 @@ frontend/
 │   │   └── AuthContext.ts      # Auth-contextin ja useAuth-hookin määrittelyt
 │   ├── services/        # API-palvelut (backend-kutsut)
 │   │   ├── authService.ts        # Autentikaatio (login, logout, session check)
-│   │   ├── pingService.ts       # Backend yhteys
+│   │   ├── pingService.ts       # Backend yhteystesti
 │   │   └── roomsService.ts     # Huoneiden hallinta
 │   ├── types/           # TypeScript-tyypit
 │   │   └── auth.ts              # UserData ja AuthContextType-rajaukset
