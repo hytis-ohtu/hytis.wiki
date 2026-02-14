@@ -69,4 +69,14 @@ frontend/
 │   └── main.tsx         # Sovelluksen sisääntulopiste
 ├── package.json         # Riippuvuudet ja skriptit
 └── vite-env.d.ts      # Vite-ympäristömuuttujat
+
+## Api reitit
+
+| Endpoint | Method | Purpose | Service File |
+|-----------|--------|---------|--------------|
+| `GET /api/user` | Tarkasta kirjautuminen | `authService.ts` | Kyllä (cookies) |
+| `POST /api/logout` | Uloskirjautuminen | `authService.ts` | Kyllä (cookies) |
+| `GET /api/login` | Uudelleenohjaus kirjautumiseen | `authService.ts` | Ei (uudelleenohjaus) |
+| `GET /ping` | Yhteyden tarkastus | `pingService.ts` | Ei |
+| `GET /api/rooms/{id}` | Huonetiedon haku | `roomsService.ts` |  |
 ```
