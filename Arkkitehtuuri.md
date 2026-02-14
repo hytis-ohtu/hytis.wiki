@@ -78,5 +78,5 @@ frontend/
 | `POST /api/logout` | Uloskirjautuminen | `authService.ts` | Kyllä (cookies) |
 | `GET /api/login` | Uudelleenohjaus kirjautumiseen | `authService.ts` | Ei (uudelleenohjaus) |
 | `GET /ping` | Yhteyden tarkastus | `pingService.ts` | Ei |
-| `GET /api/rooms/{id}` | Huonetiedon haku | `roomsService.ts` |
+| `GET /api/rooms/{id}` | Huonetiedon haku | `roomsService.ts` |  |
 ```
