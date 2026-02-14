@@ -40,12 +40,12 @@ Repositoryn actions workflow käynnistyy jos käyttäjä pushaa main-branchille 
 
 ### Teknologiat
 
-- **React 19**
-- **TypeScript 5**
-- **Vite 7**
-- **Axios**
-- **SVGR**
-- **ESLint & Prettier** 
+- React 19
+- TypeScript 5
+- Vite 7
+- Axios
+- SVGR
+- ESLint & Prettier 
 ### Frontend hakemistorakenne
 
 ```
