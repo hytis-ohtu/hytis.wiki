@@ -19,6 +19,7 @@ Repositoryn actions workflow käynnistyy jos käyttäjä pushaa main-branchille 
 - Express
 - Passport
 - Redis
+- ESLint & Prettier
 
 ### Hakemistorakenne
  - `src/` Sovelluksen juurikansio, joka sisältää päälogiikan ja käynnistystiedoston
@@ -35,6 +36,15 @@ Repositoryn actions workflow käynnistyy jos käyttäjä pushaa main-branchille 
    - `types/` Sisältää Typescriptin tyyppien määrittelystä vastaavat tiedostot
      - `express.ts` Määrittää tyypit Expressin Request- ja User-objekteille
    - `tests/` Sisältää yksikkö- ja integraatiotestit
+
+### API-reitit
+
+| Reitti | Metodi | Kuvaus | Vastaus |
+|--------|--------|--------|---------|
+| `/api/user` | GET | Palauttaa kirjautuneen käyttäjän tiedot | `200 + käyttäjä` tai `401` jos käyttäjä ei ole kirjautunut |
+| `/api/login` | GET | Aloittaa kirjautumisen (mock kehityksessä, OIDC tuotannossa) | Ohjaus frontendiin |
+| `/api/login/callback` | GET | OIDC callback-käsittelijä (vain tuotanto) | Ohjaus frontendiin tai `501` kehityksessä |
+| `/api/logout` | POST | Tuhoaa session ja kirjaa käyttäjän ulos | `200 + onnistumisviesti` tai `500` jos uloskirjautuminen epäonnistuu |
 
 ## Frontend
 
