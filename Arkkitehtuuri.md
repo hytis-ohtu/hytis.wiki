@@ -82,7 +82,7 @@ frontend/
 
 
 ```
-## Api reitit
+### Api reitit
 
 | Endpoint | Method | Purpose | Service File |
 |-----------|--------|---------|--------------|
@@ -91,3 +91,50 @@ frontend/
 | `GET /api/login` | Uudelleenohjaus kirjautumiseen | `authService.ts` | Ei (uudelleenohjaus) |
 | `GET /ping` | Yhteyden tarkastus | `pingService.ts` | Ei |
 | `GET /api/rooms/{id}` | Huonetiedon haku | `roomsService.ts` |  |
+
+## OIDC-kirjautuminen
+
+**OpenID Connect (OIDC)** on moderni autentikointiprotokolla, jota käytetään sovelluksessa Helsingin yliopiston käyttäjätunnuksilla kirjautumiseen. OIDC:n käytölle on neljä syytä:
+
+* Se on yliopiston virallinen kirjautumismenetelmä
+* Se mahdollistaa turvallisen kirjautumisen (OAuth 2.0 -laajennus)
+* Käyttäjät voivat käyttää yliopiston tunnuksiaan
+* Ei tarvitse hallita salasanoja
+
+### Toimintaperiaate käyttäjän näkökulmasta
+
+1. Käyttäjä avaa sovelluksen
+2. Sovellus ohjaa yliopiston kirjautumissivulle
+3. Käyttäjä kirjautuu sisään yliopiston tunnuksilla
+4. Yliopiston kirjautumissivulta ohjataan takaisin sovellukseen
+5. Käyttäjä on kirjautunut sisään ja voi käyttää sovellusta
+
+### Komponentit
+
+**1. Yliopiston kirjautumispalvelin**
+* Hoitaa varsinaisen käyttäjän tunnistamisen
+* Palauttaa käyttäjätiedot sovellukseen
+* Test-ympäristö: `https://login-test.it.helsinki.fi`
+* Tuotanto: `https://login.it.helsinki.fi`
+
+**2. Backend**
+* Ohjaa käyttäjän yliopiston kirjautumiseen
+* Vastaanottaa käyttäjätiedot yliopistolta
+* Luo ja hallinnoi sessioita
+* Tiedostot: `environmentConfig.ts`, `oidcConfig.ts`, `sessionConfig.ts`, `authRoutes.ts`
+
+**3. Frontend**
+* Tarkistaa onko käyttäjä kirjautunut `(GET /api/user)`
+* Ohjaa kirjautumissivulle jos ei ole `(window.location.href = '/api/login')`
+* Näyttää käyttäjätiedot kirjautumisen jälkeen
+
+**4. Session-tallennus (Redis)**
+* Tallentaa kirjautuneiden käyttäjien sessiot
+* Mahdollistaa session säilymisen palvelimen uudelleenkäynnistyksessä
+* Toimii usean palvelin-instanssin kanssa
+
+### SP-Registry
+
+Yliopistokirjautumisen käyttäminen sovelluksessa vaati sovelluksen rekisteröimistä yliopiston SP-registryyn: https://sp-registry.it.helsinki.fi/
+
+SP-Registrystä saadaan **Client ID** ja **Client Secret**.
