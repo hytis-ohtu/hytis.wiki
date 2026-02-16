@@ -6,7 +6,7 @@
 ### Backend
 
 - **[Node.js](https://nodejs.org/) + [Express](https://expressjs.com/)** - Runtime-ympäristö ja palvelin
-- **[Node Test Runner](https://nodejs.org/api/test.html)** - Testit
+- **[Jest](https://jestjs.io/)** - Testit
 
 ### Tietokanta
 
