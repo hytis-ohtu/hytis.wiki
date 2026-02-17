@@ -1,3 +1,3 @@
-Welcome to the HYTiS wiki!
+Tervetuloa HYTiS-Wikiin!
 
-For instructions see [README](https://github.com/OhTu-Tilasijoittelujarjestelma/Sijoittaja/blob/main/README.md).
+Sovelluksen käyttöohjeet: [README](https://github.com/OhTu-Tilasijoittelujarjestelma/Sijoittaja/blob/main/README.md).
