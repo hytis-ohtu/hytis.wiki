@@ -43,31 +43,9 @@ Includes password hashing with bcrypt and token refresh mechanism.
 
 ## Pull Request -vaatimukset
 
-### Pakolliset kentät
+PR:n Otsikko kirjoitetaan Conventional Commits -tyyppisesti: <tyyppi>: <kuvaus>, esim. test: add playwright and page title test.
 
-1. **Otsikko**
-   - Tarkempi kuin pelkkä branchin nimi
-   - Korkeintaan yksi lause
-2. **Kuvaus**
-   - Lyhyt ja ytimekäs
-   - Vastaa kysymykseen: "Mitä teit?"
-
-### Esimerkki
-
-1. **Otsikko**
-
-```
-Add user authentication system with JWT tokens
-```
-
-2. **Kuvaus**
-
-```markdown
-- Added login and logout endpoints
-- Implemented password hashing with bcrypt
-- Added token refresh mechanism
-- Updated database schema with user tables
-```
+PR:n kuvaus kirjoitetaan PR-templaten mukaisesti. Jokaisen otsikon alle tulee kirjoittaa kuvaus PR:n toiminnasta, paitsi jos se ei ole asianmukaista (esim. Testing-osio dokumentaation muutoksiin tms.). Tällöin voi kirjoittaa esim. Ei uusia testejä, koska toiminnallisuus ei liity sovellukseen.
 
 ## Koodi
 
