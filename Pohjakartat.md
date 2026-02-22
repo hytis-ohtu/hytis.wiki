@@ -16,6 +16,9 @@ Pohjakartat sisältävät kolme `SVG`-ryhmää (`<g>`):
 
   Sisältää kaikkien huoneiden täytöt (fill). Tämä ryhmä tarjoaa kartan interaktiivisuuden.
 
+> [!NOTE]
+> Ryhmien nimet poistuvat minifioinnissa.
+
 Jokaisen huoneen täytöllä on data-attribuutti `data-room`, jonka arvo on huoneen nimi (esim. `A232`). Tämän attribuutin avulla sovellus tunnistaa huoneet kartalla. Karttalle on lisätty tapahtumakäsittelijä hiiren eventeille, jonka perusteella tapahtuvat hover-efekti sekä huoneen tietojen näyttäminen.
 
 Tasot `Arkkitehtitaso` sekä `1` eivät sisällä interaktiivisuutta.
