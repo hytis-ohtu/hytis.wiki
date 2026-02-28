@@ -45,6 +45,8 @@ Repositoryn actions workflow käynnistyy jos käyttäjä pushaa main-branchille 
 | `/api/login` | GET | `authRoutes.ts` | Aloittaa kirjautumisen (mock kehityksessä, OIDC tuotannossa) | Ohjaus frontendiin |
 | `/api/login/callback` | GET | `authRoutes.ts` | OIDC callback-käsittelijä (vain tuotanto) | Ohjaus frontendiin tai `501` kehityksessä |
 | `/api/logout` | POST | `authRoutes.ts` | Tuhoaa session ja kirjaa käyttäjän ulos | `200 + onnistumisviesti` tai `500` jos uloskirjautuminen epäonnistuu |
+| `/api/rooms` | GET | `roomsRouter.ts` | Palauttaa listan kaikista huoneista | `200 + huoneet` |
+| `/api/rooms/:id` | GET | `roomsRouter.ts` | Palauttaa yksittäisen huoneen tiedot käyttäjineen | `200 + huone` tai `404` jos huonetta ei löydy  |
 
 ## Frontend
 
