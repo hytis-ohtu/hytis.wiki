@@ -19,9 +19,9 @@ Pohjakartat sisältävät kolme `SVG`-ryhmää (`<g>`):
 > [!NOTE]
 > Ryhmien nimet poistuvat minifioinnissa.
 
-Jokaisen huoneen täytöllä on data-attribuutti `data-room`, jonka arvo on huoneen nimi (esim. `A232`). Tämän attribuutin avulla sovellus tunnistaa huoneet kartalla. Karttalle on lisätty tapahtumakäsittelijä hiiren eventeille, jonka perusteella tapahtuvat hover-efekti sekä huoneen tietojen näyttäminen.
+Jokaisen huoneen täytöllä (`AR-----H0_RASTERIT`) on data-attribuutti `data-room`, jonka arvo on huoneen nimi (esim. `A232`). Tämän attribuutin avulla sovellus tunnistaa huoneet kartalla.
 
-Tasot `Arkkitehtitaso` sekä `1` eivät sisällä interaktiivisuutta.
+Tasot `Arkkitehtitaso` sekä `1` eivät sisällä interaktiivisuutta. Niistä näytetään käyttäjälle jompi kumpi.
 
 ## Konvertointi
 
@@ -68,4 +68,4 @@ Jotta pohjakarttaa voi käyttää sovelluksessa, tulee se muuntaa `SVG`-tiedosto
 
 8. `SVG`-tiedoston lisääminen sovellukseen
 
-   `SVG`-tiedoston lisääminen sovellukseen automaattisesti ei ole tällä hetkellä mahdollista. `SVG`-tiedostot sijaitsevat sovelluksen hakemistossa `frontend/src/assets/`.
+   Uusien pohjakarttojen (`SVG`-tiedostot) lisääminen sovellukseen automaattisesti ei ole tällä hetkellä mahdollista, vaan sovellukseen on kovakoodattu yksi kartta. `SVG`-tiedostot sijaitsevat sovelluksen hakemistossa `frontend/src/assets/`.

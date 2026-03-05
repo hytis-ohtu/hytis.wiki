@@ -23,4 +23,4 @@
 
 ### Deployment
 
-- **[OpenShift](https://github.com/HY-TKTL/TKT20007-Ohjelmistotuotantoprojekti/tree/master/openshift)** - Sovelluksen julkaisu
+- **[OpenShift](https://github.com/HY-TKTL/TKT20007-Ohjelmistotuotantoprojekti/tree/master/openshift)** - Tuotantoympäristö
