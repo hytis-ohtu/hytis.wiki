@@ -55,7 +55,7 @@ Repositoryn actions workflow käynnistyy jos käyttäjä pushaa main-branchille 
 | `/api/logout`         | POST   | `authRoutes.ts`  | Tuhoaa session ja kirjaa käyttäjän ulos                      | `200 + onnistumisviesti` tai `500` jos uloskirjautuminen epäonnistuu |
 | `/api/rooms`          | GET    | `roomsRouter.ts` | Palauttaa listan kaikista huoneista                          | `200 + huoneet`                                                      |
 | `/api/rooms/:id`      | GET    | `roomsRouter.ts` | Palauttaa yksittäisen huoneen tiedot käyttäjineen            | `200 + huone` tai `404` jos huonetta ei löydy                        |
-| `/api/people`         | POST   | `peopleRouter.ts` | Luo uuden henkilön tietokantaan                              | `201 + käyttäjä` tai `400` jos etunimi tai sukunimi puuttuu, tai `500` jos luominen muuten epäonistuu |
+| `/api/people`         | POST   | `peopleRouter.ts` | Luo uuden henkilön tietokantaan                              | `201 + käyttäjä` tai `400` jos etunimi tai sukunimi puuttuu, tai `500` jos luominen muuten epäonnistuu |
 
 ## Frontend
 
