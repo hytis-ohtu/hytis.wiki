@@ -39,7 +39,7 @@ Repositoryn actions workflow käynnistyy jos käyttäjä pushaa main-branchille 
     - `mockAuth.ts` Luo väliaikaisen käyttäjän kehitysympäristössä. Mahdollistaa todentamisen testaamisen ilman oikeaa yliopiston kirjautumista.
   - `models/`
   - `routes/` Sisältää sovelluksen HTTP-reittien määrittelystä vastaavat tiedostot
-    - `authRoutes.ts` Sisältää todentamisroutet kirjautumiseen
+    - `authRouter.ts` Sisältää todentamisroutet kirjautumiseen
     - `peopleRouter.ts` Sisältää henkilöihin liittyvät routet
   - `types/` Sisältää Typescriptin tyyppien määrittelystä vastaavat tiedostot
     - `express.ts` Määrittää tyypit Expressin Request- ja User-objekteille
@@ -49,10 +49,10 @@ Repositoryn actions workflow käynnistyy jos käyttäjä pushaa main-branchille 
 
 | Reitti                | Metodi | Tiedosto         | Kuvaus                                                       | Vastaus                                                              |
 | --------------------- | ------ | ---------------- | ------------------------------------------------------------ | -------------------------------------------------------------------- |
-| `/api/user`           | GET    | `authRoutes.ts`  | Palauttaa kirjautuneen käyttäjän tiedot                      | `200 + käyttäjä` tai `401` jos käyttäjä ei ole kirjautunut           |
-| `/api/login`          | GET    | `authRoutes.ts`  | Aloittaa kirjautumisen (mock kehityksessä, OIDC tuotannossa) | Ohjaus frontendiin                                                   |
-| `/api/login/callback` | GET    | `authRoutes.ts`  | OIDC callback-käsittelijä (vain tuotanto)                    | Ohjaus frontendiin tai `501` kehityksessä                            |
-| `/api/logout`         | POST   | `authRoutes.ts`  | Tuhoaa session ja kirjaa käyttäjän ulos                      | `200 + onnistumisviesti` tai `500` jos uloskirjautuminen epäonnistuu |
+| `/api/user`           | GET    | `authRouter.ts`  | Palauttaa kirjautuneen käyttäjän tiedot                      | `200 + käyttäjä` tai `401` jos käyttäjä ei ole kirjautunut           |
+| `/api/login`          | GET    | `authRouter.ts`  | Aloittaa kirjautumisen (mock kehityksessä, OIDC tuotannossa) | Ohjaus frontendiin                                                   |
+| `/api/login/callback` | GET    | `authRouter.ts`  | OIDC callback-käsittelijä (vain tuotanto)                    | Ohjaus frontendiin tai `501` kehityksessä                            |
+| `/api/logout`         | POST   | `authRouter.ts`  | Tuhoaa session ja kirjaa käyttäjän ulos                      | `200 + onnistumisviesti` tai `500` jos uloskirjautuminen epäonnistuu |
 | `/api/rooms`          | GET    | `roomsRouter.ts` | Palauttaa listan kaikista huoneista                          | `200 + huoneet`                                                      |
 | `/api/rooms/:id`      | GET    | `roomsRouter.ts` | Palauttaa yksittäisen huoneen tiedot käyttäjineen            | `200 + huone` tai `404` jos huonetta ei löydy                        |
 | `/api/people`         | POST   | `peopleRouter.ts` | Luo uuden henkilön tietokantaan                              | `201 + käyttäjä` tai `400` jos etunimi tai sukunimi puuttuu, tai `500` jos luominen muuten epäonnistuu |
