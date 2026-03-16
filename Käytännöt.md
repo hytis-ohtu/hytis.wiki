@@ -38,7 +38,7 @@ Haarat nimetään Conventional Commits -tyyppisesti: `<tyyppi>/<nimi>`, esim. `f
 
 ### Pull Requestit (PR)
 
-PR:iä käytetään `main`-haaran päivittämiseen. Jokaisesta Taskista luodaan PR, kun Task on valmis arvioitavaksi, tai tarvittaessa sen kehityksen aikana. Tällöin tulee tehdä **draft** PR.
+PR:iä käytetään `main`-haaran päivittämiseen. Jokaisesta Taskista luodaan PR, kun Task on valmis arvioitavaksi, tai tarvittaessa sen kehityksen aikana. Tällöin tulee tehdä **draft** PR. Jos PR arvioinnissa tulee ilmi isompia muutoksia ja niiden toteuttaminen tulee kestämään hieman enemmän, tulee silloin siirtää PR draftiksi.
 
 PR:n Otsikko kirjoitetaan Conventional Commits -tyyppisesti: `<tyyppi>: <kuvaus>`, esim. `test: add playwright and page title test`.
 
