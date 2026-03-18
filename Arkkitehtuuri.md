@@ -1,5 +1,3 @@
-# Arkkitehtuuri
-
 ## Openshift
 
 Openshift on kubernetespohjainen konttipalvelu. HYTiS toimii tietotekniikkakeskuksen hallinnoimalla klusterilla. Openshift deployment koostuu podeista. Podien määrä on muutettavissa. Jos podi kaatuu, se käynnistyy uudestaan automaattisesti. Podin sisällä on yksi docker kontti, mikä on määritelty docker imagessa. Openshiftissä ei käsitellä docker imageja vaan kaikki konfigurointi tapahtuu joko imagen build vaiheessa tai deploymentin omissa .yaml tiedostoissa.
@@ -47,14 +45,14 @@ Repositoryn actions workflow käynnistyy jos käyttäjä pushaa main-branchille 
 
 ### API-reitit
 
-| Reitti                | Metodi | Tiedosto         | Kuvaus                                                       | Vastaus                                                              |
-| --------------------- | ------ | ---------------- | ------------------------------------------------------------ | -------------------------------------------------------------------- |
-| `/api/user`           | GET    | `authRouter.ts`  | Palauttaa kirjautuneen käyttäjän tiedot                      | `200 + käyttäjä` tai `401` jos käyttäjä ei ole kirjautunut           |
-| `/api/login`          | GET    | `authRouter.ts`  | Aloittaa kirjautumisen (mock kehityksessä, OIDC tuotannossa) | Ohjaus frontendiin                                                   |
-| `/api/login/callback` | GET    | `authRouter.ts`  | OIDC callback-käsittelijä (vain tuotanto)                    | Ohjaus frontendiin tai `501` kehityksessä                            |
-| `/api/logout`         | POST   | `authRouter.ts`  | Tuhoaa session ja kirjaa käyttäjän ulos                      | `200 + onnistumisviesti` tai `500` jos uloskirjautuminen epäonnistuu |
-| `/api/rooms`          | GET    | `roomsRouter.ts` | Palauttaa listan kaikista huoneista                          | `200 + huoneet`                                                      |
-| `/api/rooms/:id`      | GET    | `roomsRouter.ts` | Palauttaa yksittäisen huoneen tiedot käyttäjineen            | `200 + huone` tai `404` jos huonetta ei löydy                        |
+| Reitti                | Metodi | Tiedosto          | Kuvaus                                                       | Vastaus                                                                                                |
+| --------------------- | ------ | ----------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `/api/user`           | GET    | `authRouter.ts`   | Palauttaa kirjautuneen käyttäjän tiedot                      | `200 + käyttäjä` tai `401` jos käyttäjä ei ole kirjautunut                                             |
+| `/api/login`          | GET    | `authRouter.ts`   | Aloittaa kirjautumisen (mock kehityksessä, OIDC tuotannossa) | Ohjaus frontendiin                                                                                     |
+| `/api/login/callback` | GET    | `authRouter.ts`   | OIDC callback-käsittelijä (vain tuotanto)                    | Ohjaus frontendiin tai `501` kehityksessä                                                              |
+| `/api/logout`         | POST   | `authRouter.ts`   | Tuhoaa session ja kirjaa käyttäjän ulos                      | `200 + onnistumisviesti` tai `500` jos uloskirjautuminen epäonnistuu                                   |
+| `/api/rooms`          | GET    | `roomsRouter.ts`  | Palauttaa listan kaikista huoneista                          | `200 + huoneet`                                                                                        |
+| `/api/rooms/:id`      | GET    | `roomsRouter.ts`  | Palauttaa yksittäisen huoneen tiedot käyttäjineen            | `200 + huone` tai `404` jos huonetta ei löydy                                                          |
 | `/api/people`         | POST   | `peopleRouter.ts` | Luo uuden henkilön tietokantaan                              | `201 + käyttäjä` tai `400` jos etunimi tai sukunimi puuttuu, tai `500` jos luominen muuten epäonnistuu |
 
 ## Frontend
