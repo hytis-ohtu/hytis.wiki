@@ -147,6 +147,7 @@ frontend/
 - Tallentaa kirjautuneiden käyttäjien sessiot
 - Mahdollistaa session säilymisen palvelimen uudelleenkäynnistyksessä
 - Toimii usean palvelin-instanssin kanssa
+- Hostataan Openshiftissä
 
 ### SP-Registry
 
