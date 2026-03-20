@@ -135,6 +135,61 @@ App
             └── PersonModal (Henkilöikkuna)
                 └── PersonForm (Lomake)
 ```
+## CSS-muuttujat
+
+### Värit
+
+| Muuttuja | Arvo | Käyttötarkoitus |
+|----------|-------|-----------------|
+| `--primary-color` | `#6146c5` | Pääväri, jota käytetään ensisijaisiin toimintoihin, linkkeihin ja korostuselementteihin |
+| `--topbar-color` | `rgb(72, 72, 72)` | Yläpalkin taustaväri |
+| `--secondary-color` | `#cec9e0` | Sivuväri toissijaisille elementeille ja rajoille |
+| `--text-color-black` | `#0d0b15` | Ensisijainen tekstiväri otsikoille ja perustekstille vaaleilla taustoilla |
+| `--text-color-white` | `#fff` | Tekstiväri tummille taustoille |
+| `--background-color` | `#fff` | Sovelluksen päätaustaväri |
+| `--muted-color` | `#ccc` | Väri pois käytöstä oleville tiloille, paikanhaltijoille ja hienovaraiselle tekstille |
+
+### Typografia
+
+| Muuttuja | Arvo | Käyttötarkoitus |
+|----------|-------|-----------------|
+| `--font-size-sm` | `14px` | Pieni fonttikoko kuvauksille, nimikkeille ja toissijaiselle tekstille |
+| `--font-size-base` | `16px` | Oletus/perusfonttikoko perustekstille |
+| `--font-weight-bold` | `600` | Puolilihava kirjasinpaino korostetulle tekstille ja otsikoille |
+
+### Marginaalit
+
+| Muuttuja | Arvo | Käyttötarkoitus |
+|----------|-------|-----------------|
+| `--gap` | `12px` | Oletusmarginaali flex/grid-elementtien välillä |
+| `--padding` | `16px` | Oletusmarginaali säiliöille ja komponenteille |
+| `--padding-sm` | `0.5rem` (8px) | Pieni marginaali tiivisille elementeille |
+| `--padding-md` | `1rem` (16px) | Keskitaso marginaali vakiokoolle |
+
+### Reunukset ja kulmat
+
+| Muuttuja | Arvo | Käyttötarkoitus |
+|----------|-------|-----------------|
+| `--radius` | `8px` | Tavallinen kulmien pyöristys |
+| `--radius-sm` | `4px` | Pieni kulmien pyöristys |
+| `--border-radius-circle` | `calc(infinity * 1px)` | Luo täydellisen pyöreitä elementtejä (avatarit, kuvakkeet) |
+| `--border-style` | `3px solid var(--secondary-color)` | Oletusreunustyyli rajatuille elementeille |
+
+### Efektit
+
+| Muuttuja | Arvo | Käyttötarkoitus |
+|----------|-------|-----------------|
+| `--transition-fast` | `0.15s` | Nopea siirtymäkesto hover-efekteille ja interaktioille |
+| `--shadow-sm` | `0 2px 8px rgba(0, 0, 0, 0.1)` | Hienovarainen varjo elementeille |
+| `--shadow-md` | `0 8px 24px rgba(0, 0, 0, 0.2)` | Keskitaso varjo moduuleille, pudotusvalikoille ja kelluville elementeille |
+
+### Asettelu
+
+| Muuttuja | Arvo | Käyttötarkoitus |
+|----------|-------|-----------------|
+| `--topbar-height` | `64px` | Yläpalkin kiinteä korkeus |
+| `--button-size` | `44px` | Vakikoko kuvakepainikkeille ja kosketusalueille |
+| `--z-index-topbar` | `1000` | Z-indeksi varmistamaan, että yläpalkki pysyy muiden elementtien päällä |
 
 ## OIDC-kirjautuminen
 
