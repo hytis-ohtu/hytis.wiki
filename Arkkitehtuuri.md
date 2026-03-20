@@ -103,6 +103,38 @@ frontend/
 | `GET /ping`           | Yhteyden tarkastus             | `pingService.ts`  | Ei                   |
 | `GET /api/rooms/{id}` | Huonetiedon haku               | `roomsService.ts` |                      |
 
+###  Frontend-komponentit (11 kappaletta)
+
+| Komponentti | Sijainti | Tarkoitus | Käyttöpaikka |
+|-------------|----------|-----------|--------------|
+| **App.tsx** | `src/components/` | Juurikomponentti, reititys ja todennus | main.tsx |
+| **AuthProvider.tsx** | `src/components/` | Todennuksen kontekstipalvelin | App.tsx |
+| **TopBar.tsx** | `src/components/` | Sovelluksen yläpalkki | App.tsx |
+| **TopBarMenu.tsx** | `src/components/` | Käyttäjän pudotusvalikko | TopBar.tsx |
+| **MainView.tsx** | `src/components/` | Pääkäyttönäkymä | App.tsx |
+| **Legend.tsx** | `src/components/` | Kartan väriselite | MainView.tsx |
+| **RoomDetails.tsx** | `src/components/` | Huonetietojen sivupaneeli | MainView.tsx |
+| **PersonModal.tsx** | `src/components/` | Lisää/muokkaa henkilöä-ikkuna | RoomDetails.tsx |
+| **PersonForm.tsx** | `src/components/` | Henkilötietojen lomake | PersonModal.tsx |
+| **SettingsModal.tsx** | `src/components/` | Käyttäjäasetukset | TopBarMenu.tsx |
+| **ConfirmationButton.tsx** | `src/components/` | Vahvistusikkuna | PersonModal.tsx |
+
+### Komponenttihierarkia
+
+```
+App
+├── AuthProvider (konteksti)
+└── AppContent
+    ├── TopBar (Yläpalkki)
+    │   └── TopBarMenu (Valikko)
+    │       ├── SettingsModal (Asetukset)
+    │       └── ConfirmationButton (Vahvistus)
+    └── MainView (Pääkäyttönäkymä)
+        ├── Legend (Selite)
+        └── RoomDetails (Huonetiedot)
+            └── PersonModal (Henkilöikkuna)
+                └── PersonForm (Lomake)
+
 ## OIDC-kirjautuminen
 
 **OpenID Connect (OIDC)** on moderni autentikointiprotokolla, jota käytetään sovelluksessa Helsingin yliopiston käyttäjätunnuksilla kirjautumiseen. OIDC:n käytölle on neljä syytä:
