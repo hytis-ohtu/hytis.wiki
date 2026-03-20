@@ -134,6 +134,7 @@ App
         └── RoomDetails (Huonetiedot)
             └── PersonModal (Henkilöikkuna)
                 └── PersonForm (Lomake)
+```
 
 ## OIDC-kirjautuminen
 
