@@ -56,6 +56,7 @@ Repositoryn actions workflow käynnistyy jos käyttäjä pushaa main-branchille 
 | `/api/rooms/:id`      | GET    | `roomsRouter.ts`  | Palauttaa yksittäisen huoneen tiedot käyttäjineen            | `200 + huone` tai `404` jos huonetta ei löydy                                                          |
 | `/api/people`         | POST   | `peopleRouter.ts` | Luo uuden henkilön tietokantaan                              | `201 + henkilöt` tai `400` jos etunimi tai sukunimi puuttuu, tai `500` jos luominen muuten epäonnistuu |
 | `/api/people`         | GET   | `peopleRouter.ts` | Palauttaa listan henkilöistä aakkosjärjestyksessä             | `200 + henkilöt` tai `500` jos haku epäonnistuu |
+| `/api/people`         | PUT   | `peopleRouter.ts` | Päivittää henkilön tiedot tietokannassa             | `200 + henkilö` tai `400` jos etunimi tai sukunimi puuttuu, tai `500` jos päivitys epäonnistuu |
 | `/api/reference-data/departments` | GET   | `referenceDataRouter.ts` | Palauttaa listan kaikista osastoista       | `200 + osastot` tai `500` jos haku epäonnistuu
 | `/api/reference-data/titles` | GET   | `referenceDataRouter.ts` | Palauttaa listan kaikista titteleistä           | `200 + tittelit` tai `500` jos haku epäonnistuu
 | `/api/reference-data/research-groups` | GET   | `referenceDataRouter.ts` | Palauttaa listan kaikista tutkimusryhmistä | `200 + tutkimusryhmät` tai `500` jos haku epäonnistuu
