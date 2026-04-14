@@ -62,6 +62,7 @@ Repositoryn actions workflow käynnistyy jos käyttäjä pushaa main-branchille 
 | `/api/reference-data/titles` | GET   | `referenceDataRouter.ts` | Palauttaa listan kaikista titteleistä           | `200 + tittelit` tai `500` jos haku epäonnistuu
 | `/api/reference-data/research-groups` | GET   | `referenceDataRouter.ts` | Palauttaa listan kaikista tutkimusryhmistä | `200 + tutkimusryhmät` tai `500` jos haku epäonnistuu
 | `/api/contracts/:id` | DELETE   | `contractsRouter.ts` | Poistaa yksittäisen sopimuksen | `204` tai `404` jos sopimusta ei löydy, tai `500` jos poisto epäonnistuu
+| `/api/contracts` | POST | `contractsRouter.ts` | Luo uuden sopimuksen olemassa olevalle henkilölle | `201` jos sopimus luotu, `400` jos personId tai roomId puuttuu tai henkilöllä on jo sopimus tälle huoneelle, `404` jos henkilöä tai huonetta ei löydy, tai `500` jos luominen epäonnistuu. |
 
 ## Frontend
 
