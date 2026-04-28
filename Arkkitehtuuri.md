@@ -82,61 +82,61 @@ frontend/
 ├── src/
 │   ├── assets/          # Staattiset kuvat (SVG)
 │   ├── components/       # UI-komponentit
-│   │   ├── AuthProvider
+│   │   ├── AuthProvider     #
 │   │   │   └── AuthProvider.tsx     # Autentikaation tilanhallinta
-│   │   ├── ConfirmationDialog
-│   │   │   ├── Confirmationdialog.tsx
-│   │   │   └── Confirmationdialog.css
-│   │   ├── Mapview
-│   │   │   ├── ColorToggle
-│   │   │   │   ├── ColorToggle.tsx
-│   │   │   │   └── ColorToggle.css
-│   │   │   ├── Legend
-│   │   │   │   ├── Legend.tsx
-│   │   │   │   └── Legend.css
-│   │   │   ├── ZoomButtons
-│   │   │   │   ├── ZoomButtons.tsx
-│   │   │   │   └── ZoomButtons.css
-│   │   │   ├── Mapview.tsx
-│   │   │   └── MapView.css
-│   │   ├── PersonModal
-│   │   │   ├── PersonForm
-│   │   │   │   ├── PersonForm.tsx
-│   │   │   │   └── PersonForm.css
-│   │   │   ├── PersonModal.tsx
-│   │   │   └── PersonModal.css
-│   │   ├── PersonSearch
-│   │   │   ├── PersonSearch.tsx
-│   │   │   └── PersonSearch.css
-│   │   ├── PersonSelector
-│   │   │   ├── PersonSelector.tsx
-│   │   │   └── PersonSelector.css
-│   │   ├── RoomModal
-│   │   │   ├── RoomForm
-│   │   │   │   ├── RoomForm.tsx
-│   │   │   │   └── RoomForm.css
-│   │   │   ├── RoomModal.tsx
-│   │   │   └── RoomModal.css
-│   │   ├── RoomSelectionProvider
-│   │   │   └── RoomSelectionProvider.tsx
-│   │   ├── SidePanel
-│   │   │   ├── RoomInfo
-│   │   │   │   └── RoomInfo.tsx
-│   │   │   ├── RoomPeople
-│   │   │   │   ├── RoomPersonCard
-│   │   │   │   │   └── RoomPersonCard.tsx
-│   │   │   │   └── RoomPeople.tsx
-│   │   │   ├── SidePanel.tsx
-│   │   │   └── SidePanel.css
-│   │   └── TopBar
-│   │   │   ├── SettingsModal
-│   │   │   │   ├── SettingsModal.tsx
-│   │   │   │   └── SettingsModal.css
-│   │   │   ├── UserMenu
-│   │   │   │   ├── UserMenu.tsx
-│   │   │   │   └── UserMenu.css
-│   │   │   ├── TopBar.tsx
-│   │   │   └── TopBar.css
+│   │   ├── ConfirmationDialog     #
+│   │   │   ├── Confirmationdialog.tsx     #
+│   │   │   └── Confirmationdialog.css     #
+│   │   ├── Mapview     #
+│   │   │   ├── ColorToggle     #
+│   │   │   │   ├── ColorToggle.tsx     # Kartan väritystilan vaihtaminen
+│   │   │   │   └── ColorToggle.css     # Väritystilan vaihtamisen tyylit
+│   │   │   ├── Legend     # Kartan legenda
+│   │   │   │   ├── Legend.tsx     # Legenda kartanväritykselle
+│   │   │   │   └── Legend.css     # Legendan tyylit
+│   │   │   ├── ZoomButtons     #
+│   │   │   │   ├── ZoomButtons.tsx      # Kartan zoomaus-napit
+│   │   │   │   └── ZoomButtons.css      # Zommaus-nappien tyylit
+│   │   │   ├── Mapview.tsx      # Karttanäkymä
+│   │   │   └── MapView.css      # Karttanäkymän tyylit
+│   │   ├── PersonModal      # Henkilön muokkaus ja lisäys modaali ja sen osakomponentit
+│   │   │   ├── PersonForm     #
+│   │   │   │   ├── PersonForm.tsx      # Lomake henkilön lisäämiselle ja muokkaamiselle
+│   │   │   │   └── PersonForm.css      # Henkilölomakkeen tyylit
+│   │   │   ├── PersonModal.tsx      #
+│   │   │   └── PersonModal.css      #
+│   │   ├── PersonSearch      # Henkilöhaun komponetti
+│   │   │   ├── PersonSearch.tsx      # Hakupalkki henkiöiden etsimiseen
+│   │   │   └── PersonSearch.css      # Hakupalkin tyylit
+│   │   ├── PersonSelector     #
+│   │   │   ├── PersonSelector.tsx      #
+│   │   │   └── PersonSelector.css      #
+│   │   ├── RoomModal      # Huoneen muokkaus modaali ja sen osakomponentit
+│   │   │   ├── RoomForm     #Huoneen muokkaus lomake
+│   │   │   │   ├── RoomForm.tsx # Lomake huoneen tietojen muokkaamiselle
+│   │   │   │   └── RoomForm.css # Huonelomakkeen tyylit
+│   │   │   ├── RoomModal.tsx     #
+│   │   │   └── RoomModal.css     #
+│   │   ├── RoomSelectionProvider     #
+│   │   │   └── RoomSelectionProvider.tsx     #
+│   │   ├── SidePanel      # Sivupaneeli ja sen osakomponentit
+│   │   │   ├── RoomInfo     #
+│   │   │   │   └── RoomInfo.tsx      # Huoneentiedot
+│   │   │   ├── RoomPeople     #
+│   │   │   │   ├── RoomPersonCard     #
+│   │   │   │   │   └── RoomPersonCard.tsx      # Henkilön tietojen esitys
+│   │   │   │   └── RoomPeople.tsx      # Sivupaneelin henkilölista
+│   │   │   ├── SidePanel.tsx      # Sivupaneeli
+│   │   │   └── SidePanel.css      # Sivupaneelin tyylit
+│   │   └── TopBar      # Yläpalkki ja sen osakomponentit
+│   │   │   ├── SettingsModal     #
+│   │   │   │   ├── SettingsModal.tsx      # Asetusvalikko
+│   │   │   │   └── SettingsModal.css      # Asetusvalikon tyylit
+│   │   │   ├── UserMenu     #
+│   │   │   │   ├── UserMenu.tsx      # Käyttäjävalikko
+│   │   │   │   └── UserMenu.css      # Käyttäjävalikon tyylit
+│   │   │   ├── TopBar.tsx      # Yläpalkki
+│   │   │   └── TopBar.css      # Yläpalkin tyylit
 │   ├── contexts/        # React Context -tilat
 │   │   └── AuthContext.ts      # Auth-contextin ja useAuth-hookin määrittelyt
 │   ├── services/        # API-palvelut (backend-kutsut)
