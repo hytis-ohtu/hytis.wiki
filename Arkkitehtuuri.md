@@ -129,14 +129,14 @@ frontend/
 │   │   │   ├── SidePanel.tsx      # Sivupaneeli
 │   │   │   └── SidePanel.css      # Sivupaneelin tyylit
 │   │   └── TopBar      # Yläpalkki ja sen osakomponentit
-│   │   │   ├── SettingsModal     #
-│   │   │   │   ├── SettingsModal.tsx      # Asetusvalikko
-│   │   │   │   └── SettingsModal.css      # Asetusvalikon tyylit
-│   │   │   ├── UserMenu     #
-│   │   │   │   ├── UserMenu.tsx      # Käyttäjävalikko
-│   │   │   │   └── UserMenu.css      # Käyttäjävalikon tyylit
-│   │   │   ├── TopBar.tsx      # Yläpalkki
-│   │   │   └── TopBar.css      # Yläpalkin tyylit
+│   │       ├── SettingsModal     #
+│   │       │   ├── SettingsModal.tsx      # Asetusvalikko
+│   │       │   └── SettingsModal.css      # Asetusvalikon tyylit
+│   │       ├── UserMenu     #
+│   │       │   ├── UserMenu.tsx      # Käyttäjävalikko
+│   │       │   └── UserMenu.css      # Käyttäjävalikon tyylit
+│   │       ├── TopBar.tsx      # Yläpalkki
+│   │       └── TopBar.css      # Yläpalkin tyylit
 │   ├── contexts/        # React Context -tilat
 │   │   └── AuthContext.ts      # Auth-contextin ja useAuth-hookin määrittelyt
 │   ├── services/        # API-palvelut (backend-kutsut)
