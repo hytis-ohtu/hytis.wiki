@@ -102,15 +102,26 @@ frontend/
 
 ```
 
-### Api reitit
+### Frontend palvelut
 
-| Endpoint              | Method                         | Purpose           | Service File         |
-| --------------------- | ------------------------------ | ----------------- | -------------------- |
-| `GET /api/user`       | Tarkasta kirjautuminen         | `authService.ts`  | Kyllä (cookies)      |
-| `POST /api/logout`    | Uloskirjautuminen              | `authService.ts`  | Kyllä (cookies)      |
-| `GET /api/login`      | Uudelleenohjaus kirjautumiseen | `authService.ts`  | Ei (uudelleenohjaus) |
-| `GET /ping`           | Yhteyden tarkastus             | `pingService.ts`  | Ei                   |
-| `GET /api/rooms/{id}` | Huonetiedon haku               | `roomsService.ts` |                      |
+| Päätepiste                                  | Funktio     | Kuvaus                           | Tiedosto              |
+| ------------------------------------------- | ---------- | -------------------------------- | ------------------------- |
+| `GET /api/user`                             | getCurrentUser() | Tarkasta kirjautuminen           | authService.ts            |
+| `POST /api/logout`                          | logout()   | Uloskirjautuminen                | authService.ts            |
+| `GET /api/login`                            | login()    | Uudelleenohjaus kirjautumiseen   | authService.ts            |
+| `GET /api/people`                           | findAllPeople() | Hae kaikki henkilöt               | peopleService.ts          |
+| `GET /api/people?q=...&type=...`            | searchPeople() | Etsi henkilöitä                  | peopleService.ts          |
+| `POST /api/people`                          | addPerson() | Lisää henkilö                    | peopleService.ts          |
+| `PUT /api/people/{id}`                      | editPerson() | Muokkaa henkilöä                 | peopleService.ts          |
+| `POST /api/contracts`                       | createContract() | Luo sopimus                      | contractsService.ts       |
+| `DELETE /api/contracts/{id}`                | removeContract() | Poista sopimus                   | contractsService.ts       |
+| `GET /api/rooms`                            | findAllRooms() | Hae kaikki huoneet               | roomsService.ts           |
+| `GET /api/rooms/{id}`                       | findRoomById() | Hae huone id:llä                 | roomsService.ts           |
+| `PUT /api/rooms/{id}`                       | editRoom()  | Muokkaa huonetta                 | roomsService.ts           |
+| `GET /api/reference-data/departments`       | findAllDepartments() | Hae osastot                      | referenceDataService.ts   |
+| `GET /api/reference-data/titles`            | findAllTitles() | Hae nimikkeet                    | referenceDataService.ts   |
+| `GET /api/reference-data/research-groups`   | findAllResearchGroups() | Hae tutkimusryhmät               | referenceDataService.ts   |
+| `GET /api/reference-data/room-types`        | findAllRoomTypes() | Hae huonetyypit                  | referenceDataService.ts   |
 
 ## OIDC-kirjautuminen
 
