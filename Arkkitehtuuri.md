@@ -82,9 +82,61 @@ frontend/
 ├── src/
 │   ├── assets/          # Staattiset kuvat (SVG)
 │   ├── components/       # UI-komponentit
-│   │   ├── MainView.tsx        # Pääikkunanäkymä
-│   │   ├── MainView.css         # Tyylit pääikkunalle
-│   │   └── AuthProvider.tsx     # Autentikaation tilanhallinta
+│   │   ├── AuthProvider
+│   │   │   └── AuthProvider.tsx     # Autentikaation tilanhallinta
+│   │   ├── ConfirmationDialog
+│   │   │   ├── Confirmationdialog.tsx
+│   │   │   └── Confirmationdialog.css
+│   │   ├── Mapview
+│   │   │   ├── ColorToggle
+│   │   │   │   ├── ColorToggle.tsx
+│   │   │   │   └── ColorToggle.css
+│   │   │   ├── Legend
+│   │   │   │   ├── Legend.tsx
+│   │   │   │   └── Legend.css
+│   │   │   ├── ZoomButtons
+│   │   │   │   ├── ZoomButtons.tsx
+│   │   │   │   └── ZoomButtons.css
+│   │   │   ├── Mapview.tsx
+│   │   │   └── MapView.css
+│   │   ├── PersonModal
+│   │   │   ├── PersonForm
+│   │   │   │   ├── PersonForm.tsx
+│   │   │   │   └── PersonForm.css
+│   │   │   ├── PersonModal.tsx
+│   │   │   └── PersonModal.css
+│   │   ├── PersonSearch
+│   │   │   ├── PersonSearch.tsx
+│   │   │   └── PersonSearch.css
+│   │   ├── PersonSelector
+│   │   │   ├── PersonSelector.tsx
+│   │   │   └── PersonSelector.css
+│   │   ├── RoomModal
+│   │   │   ├── RoomForm
+│   │   │   │   ├── RoomForm.tsx
+│   │   │   │   └── RoomForm.css
+│   │   │   ├── RoomModal.tsx
+│   │   │   └── RoomModal.css
+│   │   ├── RoomSelectionProvider
+│   │   │   └── RoomSelectionProvider.tsx
+│   │   ├── SidePanel
+│   │   │   ├── RoomInfo
+│   │   │   │   └── RoomInfo.tsx
+│   │   │   ├── RoomPeople
+│   │   │   │   ├── RoomPersonCard
+│   │   │   │   │   └── RoomPersonCard.tsx
+│   │   │   │   └── RoomPeople.tsx
+│   │   │   ├── SidePanel.tsx
+│   │   │   └── SidePanel.css
+│   │   └── TopBar
+│   │   │   ├── SettingsModal
+│   │   │   │   ├── SettingsModal.tsx
+│   │   │   │   └── SettingsModal.css
+│   │   │   ├── UserMenu
+│   │   │   │   ├── UserMenu.tsx
+│   │   │   │   └── UserMenu.css
+│   │   │   ├── TopBar.tsx
+│   │   │   └── TopBar.css
 │   ├── contexts/        # React Context -tilat
 │   │   └── AuthContext.ts      # Auth-contextin ja useAuth-hookin määrittelyt
 │   ├── services/        # API-palvelut (backend-kutsut)
