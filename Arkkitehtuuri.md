@@ -10,6 +10,22 @@ Kaikki Openshiftiin liittyvät tiedostot ovat `manifest/` kansion alla
 - `imagestream.yaml` docker imagen päivittäminen
 - `route.yaml` antaa deploymentille url osoitteen ja uudelleenohjaa liikenteen oikeaan porttiin
 - `service.yaml` yhdistää kaksi porttia keskenään. Tämän sovelluksen tapauksessa sitä ei oikeastaan käytetä
+- `redis-deployment.yaml` määrittelee Redis-tietokannan sovelluksen kirjautumisen istunnonhallintaa varten
+- `redis-service.yaml` mahdollistaa Redis-tietokantaan yhteydenottamisen palvelun nimellä klusterin sisältä
+
+Lisää sovellus ja sen käyttämä Redis-tietokanta OpenShift-klusterille
+
+    oc apply -f manifests
+
+Poista olemassa oleva sovellus ja sen käyttämä Redis-tietokanta OpenShift-klusterilta
+
+    oc delete -f manifests
+
+Sovellus käyttää Tiken ylläpitämää yhteiskäyttöistä tietokantaa. Sovelluksen ollessa käynnissä OpenShift-klusterilla, sen tietokannan alustaminen alkudatalla onnistuu seuraavasti
+
+    oc exec -it $(oc get pods -l app=hytis -o jsonpath='{.items[0].metadata.name}') -- sh -c 'SEED_DB=true node build/src/seed.js'
+
+Lisää tietoa muista kommennoista sekä Yliopiston OpenShift-klusterin käyttämisestä [tästä](https://github.com/HY-TKTL/TKT20007-Ohjelmistotuotantoprojekti/tree/master/openshift).
 
 ## Actions-workflow
 
