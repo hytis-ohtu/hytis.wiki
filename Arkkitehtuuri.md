@@ -12,6 +12,20 @@ Kaikki Openshiftiin liittyvät tiedostot ovat `manifest/` kansion alla
 - `service.yaml` yhdistää kaksi porttia keskenään. Tämän sovelluksen tapauksessa sitä ei oikeastaan käytetä
 - `redis-deployment.yaml` määrittelee Redis-tietokannan sovelluksen kirjautumisen istunnonhallintaa varten
 - `redis-service.yaml` mahdollistaa Redis-tietokantaan yhteydenottamisen palvelun nimellä klusterin sisältä
+- `configmap-example` sisältää esimerkkikonfiguraation sovelluksen käyttämistä ympäristömuuttujista
+- `redis-configmap-example` sisältää esimerkkikonfiguraation Redis-tietokannan käyttämistä ympäristömuuttujista
+
+### Konfiguraatio
+
+Ennen sovelluksen ja redis-tietokannan lisäämistä OpenShift-klusterille, tulee niiden käyttämille ympäristömuuttujille luoda `configmap.yaml` ja `redis-configmap.yaml` tiedostot `manifests/` kansioon.
+
+OpenShift-klusterilla käynnissä olevan sovelluksen ja sen käyttämän redis-tietokannan ConfigMapien arvot voi nähdä seuraavasti
+
+    oc describe configmaps hytis-config
+
+    oc describe configmaps hytis-redis-config
+
+### Sovelluksen käyttöönotto
 
 Lisää sovellus ja sen käyttämä Redis-tietokanta OpenShift-klusterille
 
