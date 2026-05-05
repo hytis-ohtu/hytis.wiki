@@ -4,7 +4,7 @@
 
 Projektissa käytetään [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) -formaattia.
 
-**Tyypit:**
+#### Tyypit
 
 | Tyyppi      | Kuvaus                                                                  |
 | ----------- | ----------------------------------------------------------------------- |
@@ -17,7 +17,7 @@ Projektissa käytetään [Conventional Commits](https://www.conventionalcommits.
 | `build:`    | Riippuvuuksien muokkaaminen tai staging/production-ympäristön muutokset |
 | `chore:`    | Projektin ylläpito ja muut sekalaiset toimet                            |
 
-**Esimerkki:**
+Esimerkki:
 
 ```
 feat: add user authentication
@@ -38,13 +38,13 @@ Haarat nimetään Conventional Commits -tyyppisesti: `<tyyppi>/<nimi>`, esim. `f
 
 ### Pull Requestit (PR)
 
-PR:iä käytetään `main`-haaran päivittämiseen. Jokaisesta Taskista luodaan PR, kun Task on valmis arvioitavaksi, tai tarvittaessa sen kehityksen aikana. Tällöin tulee tehdä **draft** PR. Jos PR arvioinnissa tulee ilmi isompia muutoksia ja niiden toteuttaminen tulee kestämään hieman enemmän, tulee silloin siirtää PR draftiksi.
+PR:iä käytetään `main`-haaran päivittämiseen. Jokaisesta Taskista luodaan PR, kun Task on valmis arvioitavaksi, tai tarvittaessa sen kehityksen aikana. Tällöin tulee tehdä draft PR. Jos PR arvioinnissa tulee ilmi isompia muutoksia ja niiden toteuttaminen tulee kestämään hieman enemmän, tulee silloin siirtää PR draftiksi.
 
-PR:n Otsikko kirjoitetaan Conventional Commits -tyyppisesti: `<tyyppi>: <kuvaus>`, esim. `test: add playwright and page title test`.
+PR:n Otsikko kirjoitetaan Conventional Commits -tyyppisesti: `<tyyppi>: <kuvaus>`, esim. `test: add page title e2e-test`.
 
-PR:n kuvaus kirjoitetaan PR-templaten mukaisesti. Jokaisen otsikon alle tulee kirjoittaa kuvaus PR:n toiminnasta, paitsi jos se ei ole asianmukaista (esim. `Testing`-osio dokumentaation muutoksiin tms.). Tällöin voi kirjoittaa esim. `Ei uusia testejä, koska toiminnallisuus ei liity sovellukseen`.
+PR:n kuvaus kirjoitetaan PR-templaten mukaisesti. Jokaisen otsikon alle tulee kirjoittaa sopiva kuvaus PR:n toiminnasta, paitsi jos se ei ole tarpeellista. Tällöin osioon voi jättää oletusviestin `No changes.`, ja tarvittaessa lisätä selityksen.
 
-Jokaiseen PR:n tulee lisätä siihen liittyvä Task sivupalkin `Development`-osiosta. Tällöin PR:n merge automaattisesti sulkee Taskin.
+PR:n voi lisätä siihen liittyvän taskin sivupalkin `Development`-osiosta. Tällöin PR:n merge sulkee taskin automaattisesti.
 
 ## Koodi
 
@@ -52,46 +52,56 @@ Jokaiseen PR:n tulee lisätä siihen liittyvä Task sivupalkin `Development`-osi
 
 #### Tyypitys
 
-Funktioiden parametreille ja paluuarvoille tulee määritellä eksplisiittiset tyypit.
+Funktioiden parametreille tulee määritellä eksplisiittiset tyypit. Nimetyille funktioille tulee myös määritellä palautusarvo. Nuolifunktioille ei tarvitse määritellä palautusarvoa.
 
-```typescript
+```ts
 function getUser(id: UserId): UserData {
   // ...
 }
 ```
 
-```typescript
+```ts
+const getUser = (id: UserId) => {
+  // ...
+};
+```
+
+React-tiloille tulee määritellä eksplisiittet tyypit.
+
+```ts
 const [user, setUser] = useState<UserData | null>(null);
 const [count, setCount] = useState<number>(0);
 ```
 
 #### Nimeäminen
 
-- Muuttujat ja funktiot: `camelCase`.
+- Muuttujat ja funktiot: `camelCase`
 
   Käytä kuvaavia nimiä muuttujille ja funktioille.
 
   Huono:
 
-  ```typescript
+  ```ts
   function calc(x: number, y: number): number {
     return x + y;
   }
+
   const d = new Date();
   ```
 
   Hyvä:
 
-  ```typescript
+  ```ts
   function calculateTotalPrice(price: number, tax: number): number {
     return price + tax;
   }
+
   const currentDate = new Date();
   ```
 
-- Interfacet: `PascalCase`.
+- Interfacet: `PascalCase`
 
-  ```typescript
+  ```ts
   interface UserData {
     id: string;
     name: string;
@@ -99,24 +109,24 @@ const [count, setCount] = useState<number>(0);
   }
   ```
 
-- Tyypit: `PascalCase`.
+- Tyypit: `PascalCase`
 
-  ```typescript
+  ```ts
   type UserId = string;
   type UserRole = "admin" | "user" | "guest";
   ```
 
 - Vakiot: `UPPER_SNAKE_CASE`.
 
-  ```typescript
+  ```ts
   const BASE_URL: string = "http://localhost:3000";
   ```
 
-- Funktiot: `camelCase`.
+- Funktiot: `camelCase`
 
   Käytä `function()` syntaksia nimetyissä funktioissa.
 
-  ```typescript
+  ```ts
   function calculateSum(a: number, b: number): number {
     return a + b;
   }
@@ -124,9 +134,9 @@ const [count, setCount] = useState<number>(0);
 
   Käytä arrow (`() => {}`) syntaksia callback-funktioissa.
 
-  ```typescript
+  ```ts
   const numbers: number[] = [1, 2, 3, 4, 5];
-  const doubled = numbers.map((num: number): number => num * 2);
+  const doubled = numbers.map((num: number) => num * 2);
   ```
 
 ### HTML
@@ -142,11 +152,11 @@ Huono:
 ```html
 <div>
   <div>
-    <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/portfolio">Portfolio</a></li>
-      <li><a href="/contact">Contact</a></li>
-    </ul>
+    <div>
+      <span><a href="/">Home</a></span>
+      <span><a href="/portfolio">Portfolio</a></span>
+      <span><a href="/contact">Contact</a></span>
+    </div>
   </div>
 </div>
 ```
