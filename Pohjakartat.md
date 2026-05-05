@@ -36,6 +36,7 @@ Jotta pohjakarttaa voi käyttää sovelluksessa, tulee se muuntaa `SVG`-tiedosto
 2. `DXF`-konvertointi
 
    Ensimmäinen vaihe tuottaa `DWG`-tiedoston, joka tulee muuttaa `DXF`-tiedostoformaattiin. Tämä onnistuu sopivalla konvertointiohjelmalla. Esimerkiksi [ODA File Converter](https://www.opendesign.com/guestfiles/oda_file_converter) on hyvä työkalu.
+
    `DXF`-formaatista on monia eri versioita. Ainakin `2018 ASCII DXF`-versio toimii, mutta todennäköisesti muutkin versiot toimivat.
 
 3. `SVG`-konvertointi
@@ -44,7 +45,7 @@ Jotta pohjakarttaa voi käyttää sovelluksessa, tulee se muuntaa `SVG`-tiedosto
 
 4. Ylimääräisten ryhmien poistaminen
 
-   Seuraavaksi tulee `SVG`-kuvasta poistaa ylimääräiset ryhmät. Sovellus tarvitsee toimiakseen vain kolme ryhmää, joiden nimet ovat
+   Seuraavaksi `SVG`-kuvasta tulee poistaa ylimääräiset ryhmät. Sovellus tarvitsee toimiakseen vain kolme ryhmää, joiden nimet ovat
    - `Arkkitehtitaso`
    - `1`
    - `AR-----H0_RASTERIT`
@@ -54,7 +55,7 @@ Jotta pohjakarttaa voi käyttää sovelluksessa, tulee se muuntaa `SVG`-tiedosto
    Seuraavaksi `SVG`-tiedosto tulee optimoida. Tämä vaihe helpottaa huomattavasti seuraavaa vaihetta, eli data-attribuuttien lisäämistä.
    Optimointiin käytetään `SVGO`-työkalua. Työkalua voi käyttää helposti esim. [SVGOMG](https://svgomg.net/)-verkkosivun kautta.
 
-   > TODO: Lisää `SVGO`-konfiguraatio optimointivaiheelle
+   > TODO: Lisää `SVGO`-konfiguraatio optimointivaiheelle.
 
 6. Data-attribuuttien lisääminen
 
