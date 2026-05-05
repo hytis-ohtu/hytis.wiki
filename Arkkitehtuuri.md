@@ -1,258 +1,593 @@
-## Openshift
+## OpenShift
 
-Openshift on kubernetespohjainen konttipalvelu. HYTiS toimii tietotekniikkakeskuksen hallinnoimalla klusterilla. Openshift deployment koostuu podeista. Podien määrä on muutettavissa. Jos podi kaatuu, se käynnistyy uudestaan automaattisesti. Podin sisällä on yksi docker kontti, mikä on määritelty docker imagessa. Openshiftissä ei käsitellä docker imageja vaan kaikki konfigurointi tapahtuu joko imagen build vaiheessa tai deploymentin omissa .yaml tiedostoissa.
+OpenShift on kubernetes-pohjainen Docker-konttien orkestraatiojärjestelmä. OpenShift deploymentit koostuvat podeista, joiden määrä on mukautettavissa. Jos podi kaatuu, se käynnistyy uudestaan automaattisesti. Podin sisällä on yksi docker kontti, joka on konfiguroitu docker-imagessa. OpenShift ei ota kantaa docker-imageihin, vaan kaikki konfigurointi tapahtuu joko imagen build-vaiheessa tai deploymentin omissa .yaml-tiedostoissa.
+
+Sovellus on tuotannossa yliopiston tietotekniikkakeskuksen (TIKE) hallinnoimalla OpenShift-klusterilla.
 
 ### Hakemistot
 
-Kaikki Openshiftiin liittyvät tiedostot ovat `manifest/` kansion alla
+Kaikki OpenShiftiin liittyvät tiedostot ovat `manifests`-kansion alla.
 
-- `deployment.yaml` päätiedosto mikä luo deploymentin minkä sisällä itse sovellus on
-- `imagestream.yaml` docker imagen päivittäminen
-- `route.yaml` antaa deploymentille url osoitteen ja uudelleenohjaa liikenteen oikeaan porttiin
-- `service.yaml` yhdistää kaksi porttia keskenään. Tämän sovelluksen tapauksessa sitä ei oikeastaan käytetä
-- `redis-deployment.yaml` määrittelee Redis-tietokannan sovelluksen kirjautumisen istunnonhallintaa varten
-- `redis-service.yaml` mahdollistaa Redis-tietokantaan yhteydenottamisen palvelun nimellä klusterin sisältä
-- `configmap-example` sisältää esimerkkikonfiguraation sovelluksen käyttämistä ympäristömuuttujista
-- `redis-configmap-example` sisältää esimerkkikonfiguraation Redis-tietokannan käyttämistä ympäristömuuttujista
+| Tiedosto                  | Kuvaus                                                                               |
+| ------------------------- | ------------------------------------------------------------------------------------ |
+| `deployment.yaml`         | Päätiedosto joka luo deploymentin ja jonka sisällä sovellus ajetaan.                 |
+| `imagestream.yaml`        | Imagestream josta sovelluksen Docker-imagen päivitetään.                             |
+| `route.yaml`              | Antaa deploymentille URL-osoitteen ja uudelleenohjaa liikenteen oikeaan porttiin.    |
+| `service.yaml`            | Yhdistää portit keskenään (ei käytössä)                                              |
+| `redis-deployment.yaml`   | Määrittelee Redis-tietokannan sovelluksen kirjautumisen istunnonhallintaa varten     |
+| `redis-service.yaml`      | Mahdollistaa yhteydenottamisen Redis-tietokantaan palvelun nimellä klusterin sisältä |
+| `configmap-example`       | Esimerkkikonfiguraatio sovelluksen käyttämistä ympäristömuuttujista                  |
+| `redis-configmap-example` | Esimerkkikonfiguraatio Redis-tietokannan käyttämistä ympäristömuuttujista            |
 
 ### Konfiguraatio
 
-Ennen sovelluksen ja redis-tietokannan lisäämistä OpenShift-klusterille, tulee niiden käyttämille ympäristömuuttujille luoda `configmap.yaml` ja `redis-configmap.yaml` tiedostot `manifests/` kansioon.
+Ennen sovelluksen ja Redis-tietokannan lisäämistä OpenShift-klusterille, tulee niiden käyttämille ympäristömuuttujille luoda `configmap.yaml` ja `redis-configmap.yaml` tiedostot `manifests` kansioon.
 
-OpenShift-klusterilla käynnissä olevan sovelluksen ja sen käyttämän redis-tietokannan ConfigMapien arvot voi nähdä seuraavasti
+OpenShift-klusterilla käynnissä olevan sovelluksen ja sen käyttämän Redis-tietokannan `ConfigMap`-tiedostojen arvot voi nähdä seuraavasti:
 
-    oc describe configmaps hytis-config
+```bash
+oc describe configmaps hytis-config
+```
 
-    oc describe configmaps hytis-redis-config
+```bash
+oc describe configmaps hytis-redis-config
+```
 
 ### Sovelluksen käyttöönotto
 
-Lisää sovellus ja sen käyttämä Redis-tietokanta OpenShift-klusterille
+1. Lisää sovellus ja sen käyttämä Redis-tietokanta OpenShift-klusterille.
 
-    oc apply -f manifests
+```bash
+oc apply -f manifests
+```
 
-Poista olemassa oleva sovellus ja sen käyttämä Redis-tietokanta OpenShift-klusterilta
+2. Poista olemassa oleva sovellus ja sen käyttämä Redis-tietokanta OpenShift-klusterilta.
 
-    oc delete -f manifests
+```bash
+oc delete -f manifests
+```
 
-Sovellus käyttää Tiken ylläpitämää yhteiskäyttöistä tietokantaa. Sovelluksen ollessa käynnissä OpenShift-klusterilla, sen tietokannan alustaminen alkudatalla onnistuu seuraavasti
+Sovellus käyttää TIKEn ylläpitämää yhteiskäyttöistä tietokantaa. Sovelluksen ollessa käynnissä OpenShift-klusterilla, sen tietokannan alustaminen seed-datalla onnistuu seuraavasti
 
-    oc exec -it $(oc get pods -l app=hytis -o jsonpath='{.items[0].metadata.name}') -- sh -c 'SEED_DB=true node build/src/seed.js'
+```bash
+oc exec -it $(oc get pods -l app=hytis -o jsonpath='{.items[0].metadata.name}') -- sh -c 'SEED_DB=true node build/src/seed.js'
+```
 
-Lisää tietoa muista kommennoista sekä Yliopiston OpenShift-klusterin käyttämisestä [tästä](https://github.com/HY-TKTL/TKT20007-Ohjelmistotuotantoprojekti/tree/master/openshift).
+Lisää tietoa muista kommennoista sekä yliopiston OpenShift-klusterin käyttämisestä löytyy [kurssin dokumentaatiosta](https://github.com/HY-TKTL/TKT20007-Ohjelmistotuotantoprojekti/tree/master/openshift).
 
-## Actions-workflow
+### CD
 
-Repositoryn actions workflow käynnistyy jos käyttäjä pushaa main-branchille tai tekee pull-requestin tai luo releasen. Se ensin pyörittää testit ja lintterit samaan aikaan erikseen frontend ja backend kansioille. Sen jälkeen se buildaa ja pushaa docker imagen. Jos kyseessä oli push tai pull request, tulee imagelle tagi `:staging` kun taas releasen julkaisemisessa tagi on `:release`
+Projektilla on CD-pipeline GitHub Actionsissa. `Build and Push`-workflow buildaa sovelluksen Docker-kontin ja lataa sen projektin ghcr-rekisteriin. Tämä workflow ajetaan jokaisen main-commitin sekä releasen yhteydessä. Imagelle annetaan joko tagi `:staging` tai `:release` riippuen siitä, onko kyseessä main-committi vai release. OpenShift hakee automaattisesti sovelluksen uusimman version ghcr-rekisteristä `imagestream.yaml`-tiedostossa määritellyn osoitteen mukaisesti.
 
 ## Backend
 
 ### Teknologiat
 
-- Node.js
-- Express
-- Passport
-- Redis
-- ESLint & Prettier
+| Teknologia                                | Kuvaus             |
+| ----------------------------------------- | ------------------ |
+| [TypeScript](https://typescriptlang.org/) | Ohjelmointikieli   |
+| [Node.js](https://nodejs.org/)            | Runtime-ympäristö  |
+| [Express](https://expressjs.com/)         | Palvelin           |
+| [Passport](https://passportjs.org/)       | Autentikaatio      |
+| [Redis](https://redis.io/)                | Sessionhallinta    |
+| [PostgreSQL](https://www.postgresql.org/) | Relaatiotietokanta |
+| [Sequelize](https://sequelize.org/)       | Tietokanta-ORM     |
+| [Jest](https://jestjs.io/)                | Integraatiotestit  |
+| [ESLint](https://eslint.org)              | Linttaus           |
+| [Prettier](https://prettier.io)           | Formatointi        |
 
 ### Hakemistorakenne
 
-- `src/` Sovelluksen juurikansio, joka sisältää päälogiikan ja käynnistystiedoston
-  - `config/` Sisältää sovelluksen konfiguraatiotiedostot
-    - `environmentConfig.ts` Sisältää sovelluksen keskeiset ympäristömuuttujat
-    - `oidcConfig.ts` Määrittää Passport-kirjaston käyttämään OpenID Connectia (OIDC) kirjautumisen todentamiseen
-    - `sessionConfig.ts` Määrittää session-middlewaren ja Passport-session käsittelyn
-  - `data/`
-  - `middleware/`
-    - `mockAuth.ts` Luo väliaikaisen käyttäjän kehitysympäristössä. Mahdollistaa todentamisen testaamisen ilman oikeaa yliopiston kirjautumista.
-  - `models/`
-  - `routes/` Sisältää sovelluksen HTTP-reittien määrittelystä vastaavat tiedostot
-    - `authRouter.ts` Sisältää todentamisroutet kirjautumiseen
-    - `peopleRouter.ts` Sisältää henkilöihin liittyvät routet
-    - `referenceDataRouter.ts` Sisältää henkilöön liittyvien tietojen käsittelyn routet
-  - `types/` Sisältää Typescriptin tyyppien määrittelystä vastaavat tiedostot
-    - `express.ts` Määrittää tyypit Expressin Request- ja User-objekteille
-  - `tests/` Sisältää yksikkö- ja integraatiotestit
+```
+.
+├── src
+│   ├── config
+│   │   ├── environmentConfig.ts    # Keskeiset ympäristömuuttujat
+│   │   ├── oidcConfig.ts    # Passport-kirjaston OIDC-konfiguraatio
+│   │   └── sessionConfig.ts    # Session-middlewaren ja Passport-session konfiguraatiot
+│   ├── data    # Testidata
+│   │   ├── contracts.ts
+│   │   ├── departments.ts
+│   │   ├── people.ts
+│   │   ├── personSupervisors.ts
+│   │   ├── researchGroups.ts
+│   │   ├── rooms.ts
+│   │   ├── roomTypes.ts
+│   │   └── titles.ts
+│   ├── middleware
+│   │   ├── mockAuth.ts    # Väliaikaisen käyttäjän luominen testausta varten
+│   │   └── validatePersonInput.ts    # Henkilön tietojen validointi
+│   ├── models    # Sequelize-tietokantamallit
+│   │   ├── contract.ts
+│   │   ├── department.ts
+│   │   ├── index.ts    # Mallien väliset suhteet
+│   │   ├── person.ts
+│   │   ├── personSupervisor.ts
+│   │   ├── researchGroup.ts
+│   │   ├── room.ts
+│   │   ├── roomType.ts
+│   │   └── title.ts
+│   ├── routes    # HTTP-reittien määrittelyt
+│   │   ├── authRouter.ts
+│   │   ├── contractsRouter.ts
+│   │   ├── peopleRouter.ts
+│   │   ├── referenceDataRouter.ts
+│   │   ├── roomsRouter.ts
+│   │   └── testingRouter.ts
+│   ├── types    # TypeScript-tyyppien määrittelyt
+│   │   ├── express.d.ts    # Tyypit Expressin Request- ja User-objekteille
+│   │   └── other.ts
+│   ├── app.ts    # Express-palvelimen alustus
+│   ├── db.ts    # Sequelize-tietokantayhteyden muodostaminen
+│   ├── index.ts    # Express-palvelimen käynnistys
+│   ├── seed.ts    # Testidatan seedaus tietokantaan
+│   └── utils.ts    # Skeeman validaatiot
+├── tests    # HTTP-reittien integraatiotestit
+│   ├── authentication.dev.test.ts
+│   ├── authentication.hy.test.ts
+│   ├── contracts.test.ts
+│   ├── mockData.ts
+│   ├── people.test.ts
+│   ├── referenceData.test.ts
+│   ├── rooms.test.ts
+│   └── testHelpers.ts
+├── .env.example    # Esimerkki
+├── .gitignore
+├── database.yaml    # PostgreSQL Docker-kontin konfiguraatio
+├── eslint.config.mjs    # ESLintin konfiguraatio
+├── jest.config.js    # Jestin konfiguraatio
+├── package-lock.json
+├── package.json    # Riippuvuudet ja komennot
+└── tsconfig.json    # TypeScriptin konfiguraatio
+```
 
 ### API-reitit
 
-| Reitti                                | Metodi | Tiedosto                 | Kuvaus                                                       | Vastaus                                                                                                                                                                                    |
-| ------------------------------------- | ------ | ------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/api/user`                           | GET    | `authRouter.ts`          | Palauttaa kirjautuneen käyttäjän tiedot                      | `200 + käyttäjä` tai `401` jos käyttäjä ei ole kirjautunut                                                                                                                                 |
-| `/api/login`                          | GET    | `authRouter.ts`          | Aloittaa kirjautumisen (mock kehityksessä, OIDC tuotannossa) | Ohjaus frontendiin                                                                                                                                                                         |
-| `/api/login/callback`                 | GET    | `authRouter.ts`          | OIDC callback-käsittelijä (vain tuotanto)                    | Ohjaus frontendiin tai `501` kehityksessä                                                                                                                                                  |
-| `/api/logout`                         | POST   | `authRouter.ts`          | Tuhoaa session ja kirjaa käyttäjän ulos                      | `200 + onnistumisviesti` tai `500` jos uloskirjautuminen epäonnistuu                                                                                                                       |
-| `/api/rooms`                          | GET    | `roomsRouter.ts`         | Palauttaa listan kaikista huoneista                          | `200 + huoneet`                                                                                                                                                                            |
-| `/api/rooms/:id`                      | GET    | `roomsRouter.ts`         | Palauttaa yksittäisen huoneen tiedot käyttäjineen            | `200 + huone` tai `404` jos huonetta ei löydy                                                                                                                                              |
-| `/api/rooms/:id`                      | PUT    | `roomsRouter.ts`         | Päivittää huoneen tiedot tietokannassa                       | `200 + huone` tai `404` jos huonetta ei löydy tai `500`/`400` jos päivitys epäonnistuu                                                                                                     |
-| `/api/people`                         | POST   | `peopleRouter.ts`        | Luo uuden henkilön tietokantaan                              | `201 + henkilöt` tai `400` jos etunimi tai sukunimi puuttuu, tai `500` jos luominen muuten epäonnistuu                                                                                     |
-| `/api/people`                         | GET    | `peopleRouter.ts`        | Palauttaa listan henkilöistä aakkosjärjestyksessä            | `200 + henkilöt` tai `500` jos haku epäonnistuu                                                                                                                                            |
-| `/api/people`                         | PUT    | `peopleRouter.ts`        | Päivittää henkilön tiedot tietokannassa                      | `200 + henkilö` tai `400` jos etunimi tai sukunimi puuttuu, tai `500` jos päivitys epäonnistuu                                                                                             |
-| `/api/reference-data/departments`     | GET    | `referenceDataRouter.ts` | Palauttaa listan kaikista osastoista                         | `200 + osastot` tai `500` jos haku epäonnistuu                                                                                                                                             |
-| `/api/reference-data/titles`          | GET    | `referenceDataRouter.ts` | Palauttaa listan kaikista titteleistä                        | `200 + tittelit` tai `500` jos haku epäonnistuu                                                                                                                                            |
-| `/api/reference-data/research-groups` | GET    | `referenceDataRouter.ts` | Palauttaa listan kaikista tutkimusryhmistä                   | `200 + tutkimusryhmät` tai `500` jos haku epäonnistuu                                                                                                                                      |
-| `/api/contracts/:id`                  | DELETE | `contractsRouter.ts`     | Poistaa yksittäisen sopimuksen                               | `204` tai `404` jos sopimusta ei löydy, tai `500` jos poisto epäonnistuu                                                                                                                   |
-| `/api/contracts`                      | POST   | `contractsRouter.ts`     | Luo uuden sopimuksen olemassa olevalle henkilölle            | `201` jos sopimus luotu, `400` jos personId tai roomId puuttuu tai henkilöllä on jo sopimus tälle huoneelle, `404` jos henkilöä tai huonetta ei löydy, tai `500` jos luominen epäonnistuu. |
+#### `authRouter.ts`
+
+- `GET` `/api/user`
+
+  Palauttaa kirjautuneen käyttäjän.
+
+  | Status | Vastaus     | Syy                         |
+  | ------ | ----------- | --------------------------- |
+  | `200`  | `User`      | Käyttäjä on kirjautunut     |
+  | `401`  | Virheviesti | Käyttäjä ei ole kirjautunut |
+
+- `GET` `/api/login`
+
+  Aloittaa kirjautumisen. Kehityksessä reitti käyttää `mockAuth`-middlewarea, tuotannossa OIDC-kirjautumista.
+
+  | Status | Vastaus         | Syy |
+  | ------ | --------------- | --- |
+  | `302`  | Uudelleenohjaus | -   |
+
+- `GET` `/api/login/callback`
+
+  OIDC callback-käsittelijä. Käytössä vain tuotannossa.
+
+  | Status | Vastaus         | Syy                         |
+  | ------ | --------------- | --------------------------- |
+  | `302`  | Uudelleenohjaus | -                           |
+  | `501`  | Virheviesti     | Sovellus ei ole tuotannossa |
+
+- `POST` `/api/logout`
+
+  Tuhoaa session ja kirjaa käyttäjän ulos.
+
+  | Status | Vastaus          | Syy                           |
+  | ------ | ---------------- | ----------------------------- |
+  | `200`  | Onnistumisviesti | Uloskirjautuminen onnistui    |
+  | `500`  | Virheviesti      | Uloskirjautuminen epäonnistui |
+
+#### `roomsRouter.ts`
+
+- `GET` `/api/rooms`
+
+  Palauttaa kaikki huoneet.
+
+  | Status | Vastaus  | Syy |
+  | ------ | -------- | --- |
+  | `200`  | `Room[]` | -   |
+
+- `GET` `/api/rooms/:id`
+
+  Palauttaa huoneen tiedot.
+
+  | Status | Vastaus     | Syy                  |
+  | ------ | ----------- | -------------------- |
+  | `200`  | `Room`      | Huone löytyi         |
+  | `404`  | Virheviesti | Huonetta ei löytynyt |
+
+- `PUT` `/api/rooms/:id`
+
+  Päivittää huoneen tiedot.
+
+  | Status | Vastaus     | Syy                                 |
+  | ------ | ----------- | ----------------------------------- |
+  | `200`  | `Room`      | Huoneen päivitys onnistui           |
+  | `400`  | Virheviesti | Huoneen tiedot ovat virheelliset    |
+  | `404`  | Virheviesti | Huonetta ei löytynyt                |
+  | `500`  | Virheviesti | Virhe huoneen tietojen käsittelyssä |
+
+#### `peopleRouter.ts`
+
+- `GET` `/api/people`
+
+  Palauttaa kaikki henkilöt vapaavalintaisella haulla.
+
+  | Status | Vastaus     | Syy                     |
+  | ------ | ----------- | ----------------------- |
+  | `200`  | `Person[]`  | Haku onnistui           |
+  | `400`  | Virheviesti | Hakusana on liian pitkä |
+  | `500`  | Virheviesti | Haku epäonnistui        |
+
+- `POST` `/api/people`
+
+  Luo uuden henkilön tietokantaan.
+
+  | Status | Vastaus     | Syy                         |
+  | ------ | ----------- | --------------------------- |
+  | `201`  | `Person`    | Luominen onnistui           |
+  | `400`  | Virheviesti | Esihenkilöä ei ole olemassa |
+  | `500`  | Virheviesti | Luominen epäonnistui        |
+
+- `PUT` `/api/people/:id`
+
+  Päivittää henkilön tiedot tietokannassa.
+
+  | Status | Vastaus     | Syy                      |
+  | ------ | ----------- | ------------------------ |
+  | `200`  | `Person`    | Päivitys onnistui        |
+  | `404`  | Virheviesti | Henkilöä ei ole olemassa |
+  | `500`  | Virheviesti | Päivitys epäonnistui     |
+
+#### `referenceDataRouter.ts`
+
+- `GET` `/api/reference-data/departments`
+
+  Palauttaa kaikki osastot.
+
+  | Status | Vastaus        | Syy              |
+  | ------ | -------------- | ---------------- |
+  | `200`  | `Department[]` | Haku onnistui    |
+  | `500`  | Virheviesti    | Haku epäonnistui |
+
+- `GET` `/api/reference-data/titles`
+
+  Palauttaa kaikki tittelit.
+
+  | Status | Vastaus     | Syy              |
+  | ------ | ----------- | ---------------- |
+  | `200`  | `Title[]`   | Haku onnistui    |
+  | `500`  | Virheviesti | Haku epäonnistui |
+
+- `GET` `/api/reference-data/research-groups`
+
+  Palauttaa kaikki tutkimusryhmät.
+
+  | Status | Vastaus           | Syy              |
+  | ------ | ----------------- | ---------------- |
+  | `200`  | `ResearchGroup[]` | Haku onnistui    |
+  | `500`  | Virheviesti       | Haku epäonnistui |
+
+- `GET` `/api/reference-data/room-types`
+
+  Palauttaa kaikki huonetyypit.
+
+  | Status | Vastaus      | Syy              |
+  | ------ | ------------ | ---------------- |
+  | `200`  | `RoomType[]` | Haku onnistui    |
+  | `500`  | Virheviesti  | Haku epäonnistui |
+
+#### `contractsRouter.ts`
+
+- `DELETE` `/api/contracts/:id`
+
+  Poistaa yksittäisen sopimuksen.
+
+  | Status | Vastaus     | Syy                       |
+  | ------ | ----------- | ------------------------- |
+  | `204`  | -           | Poisto onnistui           |
+  | `404`  | Virheviesti | Sopimusta ei ole olemassa |
+  | `500`  | Virheviesti | Poisto epäonnistui        |
+
+- `POST` `/api/contracts`
+
+  Luo uuden sopimuksen olemassa olevalle henkilölle.
+
+  | Status | Vastaus     | Syy                                                                     |
+  | ------ | ----------- | ----------------------------------------------------------------------- |
+  | `201`  | `Contract`  | Luominen onnistui                                                       |
+  | `400`  | Virheviesti | `PersonId` tai `roomId` puuttuu, tai henkilöllä on jo sopimus huoneessa |
+  | `404`  | Virheviesti | Henkilöä tai huonetta ei ole olemassa                                   |
+  | `500`  | Virheviesti | Luominen epäonnistui                                                    |
 
 ## Frontend
 
 ### Teknologiat
 
-- React 19
-- TypeScript 5
-- Vite 7
-- Axios
-- SVGR
-- ESLint & Prettier
+| Teknologia                                | Kuvaus                        |
+| ----------------------------------------- | ----------------------------- |
+| [TypeScript](https://typescriptlang.org/) | Ohjelmointikieli              |
+| [React](https://react.dev/)               | Käyttöliittymä                |
+| [Vite](https://vite.dev/)                 | Build-työkalu                 |
+| [Vitest](https://vitest.dev/)             | Yksikkö- ja komponenttitestit |
+| [ESLint](https://eslint.org)              | Linttaus                      |
+| [Prettier](https://prettier.io)           | Formatointi                   |
 
-### Frontend hakemistorakenne
-
-```
-frontend/
-├── src/
-│   ├── assets/          # Staattiset kuvat (SVG)
-│   ├── components/       # UI-komponentit
-│   │   ├── AuthProvider     #
-│   │   │   └── AuthProvider.tsx     # Autentikaation tilanhallinta
-│   │   ├── ConfirmationDialog     #
-│   │   │   ├── Confirmationdialog.tsx     #
-│   │   │   └── Confirmationdialog.css     #
-│   │   ├── Mapview     #
-│   │   │   ├── ColorToggle     #
-│   │   │   │   ├── ColorToggle.tsx     # Kartan väritystilan vaihtaminen
-│   │   │   │   └── ColorToggle.css     # Väritystilan vaihtamisen tyylit
-│   │   │   ├── Legend     # Kartan legenda
-│   │   │   │   ├── Legend.tsx     # Legenda kartanväritykselle
-│   │   │   │   └── Legend.css     # Legendan tyylit
-│   │   │   ├── ZoomButtons     #
-│   │   │   │   ├── ZoomButtons.tsx      # Kartan zoomaus-napit
-│   │   │   │   └── ZoomButtons.css      # Zommaus-nappien tyylit
-│   │   │   ├── Mapview.tsx      # Karttanäkymä
-│   │   │   └── MapView.css      # Karttanäkymän tyylit
-│   │   ├── PersonModal      # Henkilön muokkaus ja lisäys modaali ja sen osakomponentit
-│   │   │   ├── PersonForm     #
-│   │   │   │   ├── PersonForm.tsx      # Lomake henkilön lisäämiselle ja muokkaamiselle
-│   │   │   │   └── PersonForm.css      # Henkilölomakkeen tyylit
-│   │   │   ├── PersonModal.tsx      #
-│   │   │   └── PersonModal.css      #
-│   │   ├── PersonSearch      # Henkilöhaun komponetti
-│   │   │   ├── PersonSearch.tsx      # Hakupalkki henkiöiden etsimiseen
-│   │   │   └── PersonSearch.css      # Hakupalkin tyylit
-│   │   ├── PersonSelector     #
-│   │   │   ├── PersonSelector.tsx      #
-│   │   │   └── PersonSelector.css      #
-│   │   ├── RoomModal      # Huoneen muokkaus modaali ja sen osakomponentit
-│   │   │   ├── RoomForm     #Huoneen muokkaus lomake
-│   │   │   │   ├── RoomForm.tsx # Lomake huoneen tietojen muokkaamiselle
-│   │   │   │   └── RoomForm.css # Huonelomakkeen tyylit
-│   │   │   ├── RoomModal.tsx     #
-│   │   │   └── RoomModal.css     #
-│   │   ├── RoomSelectionProvider     #
-│   │   │   └── RoomSelectionProvider.tsx     #
-│   │   ├── SidePanel      # Sivupaneeli ja sen osakomponentit
-│   │   │   ├── RoomInfo     #
-│   │   │   │   └── RoomInfo.tsx      # Huoneentiedot
-│   │   │   ├── RoomPeople     #
-│   │   │   │   ├── RoomPersonCard     #
-│   │   │   │   │   └── RoomPersonCard.tsx      # Henkilön tietojen esitys
-│   │   │   │   └── RoomPeople.tsx      # Sivupaneelin henkilölista
-│   │   │   ├── SidePanel.tsx      # Sivupaneeli
-│   │   │   └── SidePanel.css      # Sivupaneelin tyylit
-│   │   └── TopBar      # Yläpalkki ja sen osakomponentit
-│   │       ├── SettingsModal     #
-│   │       │   ├── SettingsModal.tsx      # Asetusvalikko
-│   │       │   └── SettingsModal.css      # Asetusvalikon tyylit
-│   │       ├── UserMenu     #
-│   │       │   ├── UserMenu.tsx      # Käyttäjävalikko
-│   │       │   └── UserMenu.css      # Käyttäjävalikon tyylit
-│   │       ├── TopBar.tsx      # Yläpalkki
-│   │       └── TopBar.css      # Yläpalkin tyylit
-│   ├── contexts/        # React Context -tilat
-│   │   └── AuthContext.ts      # Auth-contextin ja useAuth-hookin määrittelyt
-│   ├── services/        # API-palvelut (backend-kutsut)
-│   │   ├── authService.ts        # Autentikaatio (login, logout, session check)
-│   │   ├── pingService.ts       # Backend yhteystesti
-│   │   └── roomsService.ts     # Huoneiden hallinta
-│   ├── types/           # TypeScript-tyypit
-│   │   └── auth.ts              # UserData ja AuthContextType-rajaukset
-│   ├── constants.ts      # Konstetit (API-URL)
-│   ├── App.tsx          # Pääsovellus, AuthProvider-wrapper
-│   └── main.tsx         # Sovelluksen sisääntulopiste
-├── package.json         # Riippuvuudet ja skriptit
-└── vite-env.d.ts      # Vite-ympäristömuuttujat
-
+### Hakemistorakenne
 
 ```
+.
+├── src
+│   ├── assets
+│   │   └── exactum-2.min.svg    # Pohjakartta
+│   ├── components    # UI-komponentit
+│   │   ├── AuthProvider    # AuthContext tilanhallinta
+│   │   │   └── AuthProvider.tsx
+│   │   ├── ConfirmationDialog    # Vahvistusikkuna
+│   │   │   ├── ConfirmationDialog.css
+│   │   │   └── ConfirmationDialog.tsx
+│   │   ├── MapView    # Karttanäkymä
+│   │   │   ├── ColorToggle    # Kartan väritystilan vaihtonappi
+│   │   │   │   ├── ColorToggle.css
+│   │   │   │   └── ColorToggle.tsx
+│   │   │   ├── Legend    # Kartan värien selite
+│   │   │   │   ├── Legend.css
+│   │   │   │   └── Legend.tsx
+│   │   │   ├── ZoomButtons    # Zoomausnapit
+│   │   │   │   ├── ZoomButtons.css
+│   │   │   │   └── ZoomButtons.tsx
+│   │   │   ├── MapView.css
+│   │   │   └── MapView.tsx
+│   │   ├── PersonModal    # Henkilön lisäys- ja muokkausikkuna
+│   │   │   ├── PersonForm    # Henkilön lisäyksen ja muokkauksen lomake
+│   │   │   │   ├── PersonForm.css
+│   │   │   │   └── PersonForm.tsx
+│   │   │   ├── PersonModal.css
+│   │   │   └── PersonModal.tsx
+│   │   ├── PersonSearch    # Henkilön haku yläpalkissa
+│   │   │   ├── PersonSearch.css
+│   │   │   └── PersonSearch.tsx
+│   │   ├── PersonSelector    # Henkilön valinta lomakkeissa
+│   │   │   ├── PersonSelector.css
+│   │   │   └── PersonSelector.tsx
+│   │   ├── RoomModal    # Huoneen muokkausikkuna
+│   │   │   ├── RoomForm    # Huoneen muokkauksen lomake
+│   │   │   │   ├── RoomForm.css
+│   │   │   │   └── RoomForm.tsx
+│   │   │   ├── RoomModal.css
+│   │   │   └── RoomModal.tsx
+│   │   ├── RoomSelectionProvider    # RoomSelectionContext tilan hallinta
+│   │   │   └── RoomSelectionProvider.tsx
+│   │   ├── Sidepanel    # Sivupaneeli
+│   │   │   ├── RoomInfo    # Huoneen tiedot
+│   │   │   │   └── RoomInfo.tsx
+│   │   │   ├── RoomPeople    # Huoneeseen sijoitetut henkilöt
+│   │   │   │   ├── RoomPersonCard    # Henkilön tiedot
+│   │   │   │   │   └── RoomPersonCard.tsx
+│   │   │   │   └── RoomPeople.tsx
+│   │   │   ├── SidePanel.css
+│   │   │   └── SidePanel.tsx
+│   │   └── TopBar    # Yläpalkki
+│   │       ├── SettingsModal    # Asetusikkuna
+│   │       │   ├── SettingsModal.css
+│   │       │   └── SettingsModal.tsx
+│   │       ├── UserMenu    # Käyttäjätietojen menu
+│   │       │   ├── UserMenu.css
+│   │       │   └── UserMenu.tsx
+│   │       ├── TopBar.css
+│   │       └── TopBar.tsx
+│   ├── contexts    # React-kontekstit
+│   │   ├── AuthContext.ts    # Kirjautumisen konteksti
+│   │   └── RoomSelectionContext.tsx    # Valitun huoneen konteksti
+│   ├── hooks    # React-hookit
+│   │   ├── useAuth.ts
+│   │   ├── useMapTransform.ts
+│   │   ├── useRoomProperties.ts
+│   │   └── useRoomSelection.ts
+│   ├── services    # API-palvelut
+│   │   ├── authService.ts
+│   │   ├── contractsService.ts
+│   │   ├── peopleService.ts
+│   │   ├── referenceDataService.ts
+│   │   └── roomsService.ts
+│   ├── utils
+│   │   ├── contractDates.ts
+│   │   ├── mapFontSize.ts
+│   │   ├── motionTransitions.ts
+│   │   └── renderValue.tsx
+│   ├── App.tsx    # Sovelluksen juurikomponentti
+│   ├── constants.ts    # Vakiot
+│   ├── env.d.ts    # Ympäristömuuttujat
+│   ├── index.css    # CSS custom propertyt ja utility-luokat
+│   ├── main.tsx    # Sovelluksen entry-point
+│   ├── reset.css    # CSS-reset
+│   ├── types.ts    # Jaetut tyypit
+│   └── vite-env.d.ts    # Vite-ympäristömuuttujat
+├── tests    # Yksikkö- ja komponenttitestit
+│   ├── components    # Komponenttitestit
+│   │   ├── legend.test.tsx
+│   │   ├── mapView.test.tsx
+│   │   ├── personForm.test.tsx
+│   │   ├── personModal.test.tsx
+│   │   ├── personSearch.test.tsx
+│   │   ├── roomForm.test.tsx
+│   │   ├── roomModal.test.tsx
+│   │   ├── roomSelectionProvider.test.tsx
+│   │   ├── settingsModal.test.tsx
+│   │   ├── sidePanel.test.tsx
+│   │   └── topBar.test.tsx
+│   ├── services    # Yksikkötestit
+│   │   ├── authService.test.ts
+│   │   ├── contractsService.test.ts
+│   │   ├── peopleService.test.ts
+│   │   ├── referenceData.test.tsx
+│   │   └── roomsService.test.ts
+│   ├── testData.ts    # Testidata
+│   └── testSetup.ts    # Testien alustus
+├── .gitignore
+├── eslint.config.js    # ESLintin konfiguraatio
+├── index.html
+├── package-lock.json
+├── package.json    # Riippuvuudet ja komennot
+├── README.md
+├── tsconfig.app.json    # Sovelluksen TypeScript-konfiguraatio
+├── tsconfig.json    # TypeScriptin konfiguraatio
+├── tsconfig.node.json    # Ympäristön TypeScript-konfiguraatio
+└── vite.config.ts    # Viten konfiguraatio
+```
 
-### Frontend palvelut
+### Servicet
 
-| Päätepiste                                  | Funktio     | Kuvaus                           | Tiedosto              |
-| ------------------------------------------- | ---------- | -------------------------------- | ------------------------- |
-| `GET /api/user`                             | getCurrentUser() | Tarkasta kirjautuminen           | authService.ts            |
-| `POST /api/logout`                          | logout()   | Uloskirjautuminen                | authService.ts            |
-| `GET /api/login`                            | login()    | Uudelleenohjaus kirjautumiseen   | authService.ts            |
-| `GET /api/people`                           | findAllPeople() | Hae kaikki henkilöt               | peopleService.ts          |
-| `GET /api/people?q=...&type=...`            | searchPeople() | Etsi henkilöitä                  | peopleService.ts          |
-| `POST /api/people`                          | addPerson() | Lisää henkilö                    | peopleService.ts          |
-| `PUT /api/people/{id}`                      | editPerson() | Muokkaa henkilöä                 | peopleService.ts          |
-| `POST /api/contracts`                       | createContract() | Luo sopimus                      | contractsService.ts       |
-| `DELETE /api/contracts/{id}`                | removeContract() | Poista sopimus                   | contractsService.ts       |
-| `GET /api/rooms`                            | findAllRooms() | Hae kaikki huoneet               | roomsService.ts           |
-| `GET /api/rooms/{id}`                       | findRoomById() | Hae huone id:llä                 | roomsService.ts           |
-| `PUT /api/rooms/{id}`                       | editRoom()  | Muokkaa huonetta                 | roomsService.ts           |
-| `GET /api/reference-data/departments`       | findAllDepartments() | Hae osastot                      | referenceDataService.ts   |
-| `GET /api/reference-data/titles`            | findAllTitles() | Hae nimikkeet                    | referenceDataService.ts   |
-| `GET /api/reference-data/research-groups`   | findAllResearchGroups() | Hae tutkimusryhmät               | referenceDataService.ts   |
-| `GET /api/reference-data/room-types`        | findAllRoomTypes() | Hae huonetyypit                  | referenceDataService.ts   |
+#### `authService.ts`
+
+| Funktio            | Päätepiste         | Kuvaus                |
+| ------------------ | ------------------ | --------------------- |
+| `getCurrentUser()` | `GET /api/user`    | Hae nykyinen käyttäjä |
+| `logout()`         | `POST /api/logout` | Kirjaudu ulos         |
+| `login()`          | `GET /api/login`   | Kirjaudu sisään       |
+
+#### `peopleService.ts`
+
+| Funktio           | Päätepiste                       | Kuvaus              |
+| ----------------- | -------------------------------- | ------------------- |
+| `findAllPeople()` | `GET /api/people`                | Hae kaikki henkilöt |
+| `searchPeople()`  | `GET /api/people?q=...&type=...` | Etsi henkilöitä     |
+| `addPerson()`     | `POST /api/people`               | Lisää henkilö       |
+| `editPerson()`    | `PUT /api/people/{id}`           | Muokkaa henkilöä    |
+
+#### `contractsService.ts`
+
+| Funktio            | Päätepiste                   | Kuvaus         |
+| ------------------ | ---------------------------- | -------------- |
+| `createContract()` | `POST /api/contracts`        | Luo sopimus    |
+| `removeContract()` | `DELETE /api/contracts/{id}` | Poista sopimus |
+
+#### `roomsService.ts`
+
+| Funktio          | Päätepiste            | Kuvaus                        |
+| ---------------- | --------------------- | ----------------------------- |
+| `findAllRooms()` | `GET /api/rooms`      | Hae kaikki huoneet            |
+| `findRoomById()` | `GET /api/rooms/{id}` | Hae huone tietyllä id-arvolla |
+| `editRoom()`     | `PUT /api/rooms/{id}` | Muokkaa huonetta              |
+
+#### `referenceDataService.ts`
+
+| Funktio                   | Päätepiste                                | Kuvaus             |
+| ------------------------- | ----------------------------------------- | ------------------ |
+| `findAllDepartments()`    | `GET /api/reference-data/departments`     | Hae osastot        |
+| `findAllTitles()`         | `GET /api/reference-data/titles`          | Hae nimikkeet      |
+| `findAllResearchGroups()` | `GET /api/reference-data/research-groups` | Hae tutkimusryhmät |
+| `findAllRoomTypes()`      | `GET /api/reference-data/room-types`      | Hae huonetyypit    |
+
+## Monorepo
+
+| Teknologia                                | Kuvaus           |
+| ----------------------------------------- | ---------------- |
+| [TypeScript](https://typescriptlang.org/) | Ohjelmointikieli |
+| [Playwright](https://playwright.dev/)     | E2E-testit       |
+
+## Hakemistorakenne
+
+```
+.
+├── .github
+│   ├── ISSUE_TEMPLATE    # Issue-templatet
+│   │   ├── CHORE.yml
+│   │   ├── TASK.yml
+│   │   └── USER-STORY.yml
+│   ├── workflows    # CI- ja CD-workflowt
+│   │   ├── cd-build-and-push.yaml
+│   │   ├── cd-production.yaml    # Production CD-workflow (GitHub Releaset)
+│   │   ├── cd-staging.yaml    # Staging CD-workflow (main)
+│   │   ├── ci-app.yaml    # E2E-testit
+│   │   ├── ci-backend.yaml
+│   │   ├── ci-frontend.yaml
+│   │   └── ci.yaml    # Pää-CI-workflow
+│   ├── codecov.yml    # Codecovin konfiguraatio
+│   └── pull_request_template.md    # PR-template
+├── e2e-tests
+│   ├── add-person.spec.ts
+│   ├── change-settings.spec.ts
+│   ├── edit-person.spec.ts
+│   ├── edit-room.spec.ts
+│   ├── floor-map.spec.ts
+│   ├── legend.spec.ts
+│   ├── profile-menu.spec.ts
+│   ├── remove-person.spec.ts
+│   ├── search-person.spec.ts
+│   └── testHelper.ts
+├── manifests    # OpenShiftin konfiguraatiot
+│   ├── .gitignore
+│   ├── configmap-example
+│   ├── deployment.yaml
+│   ├── imagestream.yaml
+│   ├── redis-configmap-example
+│   ├── redis-deployment.yaml
+│   ├── redis-service.yaml
+│   ├── route.yaml
+│   └── service.yaml
+├── .dockerignore
+├── .eslintignore
+├── .gitignore
+├── Dockerfile    # Sovelluksen Docker-imagen build-konfiguraatio
+├── LICENSE
+├── package-lock.json
+├── package.json    # Riippuvuudet ja komennot
+├── playwright.config.ts    # Playwrightin konfiguraatio
+└── README.md
+```
 
 ## OIDC-kirjautuminen
 
-**OpenID Connect (OIDC)** on moderni autentikointiprotokolla, jota käytetään sovelluksessa Helsingin yliopiston käyttäjätunnuksilla kirjautumiseen. OIDC:n käytölle on neljä syytä:
+OpenID Connect (OIDC) on moderni autentikointiprotokolla, jota käytetään sovelluksessa Helsingin yliopiston käyttäjätunnuksilla kirjautumiseen. OIDC:n käytölle on neljä syytä:
 
-- Se on yliopiston virallinen kirjautumismenetelmä
-- Se mahdollistaa turvallisen kirjautumisen (OAuth 2.0 -laajennus)
-- Käyttäjät voivat käyttää yliopiston tunnuksiaan
-- Ei tarvitse hallita salasanoja
+- Se on yliopiston virallinen kirjautumismenetelmä.
+- Se mahdollistaa turvallisen kirjautumisen (OAuth 2.0 -laajennus).
+- Käyttäjät voivat käyttää yliopiston tunnuksiaan.
+- Ei tarvitse hallita salasanoja.
 
 ### Toimintaperiaate käyttäjän näkökulmasta
 
-1. Käyttäjä avaa sovelluksen
-2. Sovellus ohjaa yliopiston kirjautumissivulle
-3. Käyttäjä kirjautuu sisään yliopiston tunnuksilla
-4. Yliopiston kirjautumissivulta ohjataan takaisin sovellukseen
-5. Käyttäjä on kirjautunut sisään ja voi käyttää sovellusta
+1. Käyttäjä avaa sovelluksen.
+2. Sovellus ohjaa yliopiston kirjautumissivulle.
+3. Käyttäjä kirjautuu sisään yliopiston tunnuksilla.
+4. Yliopiston kirjautumissivulta ohjataan takaisin sovellukseen.
+5. Käyttäjä on kirjautunut sisään ja voi käyttää sovellusta.
 
 ### Komponentit
 
-**1. Yliopiston kirjautumispalvelin**
+#### Yliopiston kirjautumispalvelin
 
-- Hoitaa varsinaisen käyttäjän tunnistamisen
-- Palauttaa käyttäjätiedot sovellukseen
+- Hoitaa varsinaisen käyttäjän tunnistamisen.
+- Palauttaa käyttäjätiedot sovellukseen.
 - Test-ympäristö: `https://login-test.it.helsinki.fi`
 - Tuotanto: `https://login.it.helsinki.fi`
 
-**2. Backend**
+#### Backend
 
-- Ohjaa käyttäjän yliopiston kirjautumiseen
-- Vastaanottaa käyttäjätiedot yliopistolta
-- Luo ja hallinnoi sessioita
+- Ohjaa käyttäjän yliopiston kirjautumiseen.
+- Vastaanottaa käyttäjätiedot yliopistolta.
+- Luo ja hallinnoi sessioita.
 - Tiedostot: `environmentConfig.ts`, `oidcConfig.ts`, `sessionConfig.ts`, `authRoutes.ts`
 
-**3. Frontend**
+#### Frontend
 
-- Tarkistaa onko käyttäjä kirjautunut `(GET /api/user)`
-- Ohjaa kirjautumissivulle jos ei ole `(window.location.href = '/api/login')`
-- Näyttää käyttäjätiedot kirjautumisen jälkeen
+- Tarkistaa onko käyttäjä kirjautunut (`GET /api/user`).
+- Ohjaa kirjautumissivulle jos ei ole (`window.location.href = '/api/login'`).
+- Näyttää käyttäjätiedot kirjautumisen jälkeen.
 
-**4. Session-tallennus (Redis)**
+#### Session-tallennus (Redis)
 
-- Tallentaa kirjautuneiden käyttäjien sessiot
-- Mahdollistaa session säilymisen palvelimen uudelleenkäynnistyksessä
-- Toimii usean palvelin-instanssin kanssa
-- Hostataan Openshiftissä
+- Tallentaa kirjautuneiden käyttäjien sessiot.
+- Mahdollistaa session säilymisen palvelimen uudelleenkäynnistyksessä.
+- Toimii usean palvelin-instanssin kanssa.
+- Hostataan OpenShiftissä.
 
 ### SP-Registry
 
-Yliopistokirjautumisen käyttäminen sovelluksessa vaati sovelluksen rekisteröimistä yliopiston SP-registryyn: https://sp-registry.it.helsinki.fi/
+Yliopiston kirjautumisen käyttäminen sovelluksessa vaati sovelluksen rekisteröimistä yliopiston [sovellusrekisteriin](https://sp-registry.it.helsinki.fi/) (SP-registry).
 
-SP-Registrystä saadaan **Client ID** ja **Client Secret**.
+Rekisteristä saadaan sovelluksen kirjautumisessa vaaditut `Client ID` ja `Client Secret`.
