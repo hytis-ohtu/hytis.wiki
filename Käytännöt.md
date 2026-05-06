@@ -187,6 +187,24 @@ Käytä ensisijaisesti luokkia (class) tyylien kohdistamiseen.
   }
   ```
 
+Käytä kombinaattoreita vain, kun niitä edeltää uniikki selektori.
+
+Huono:
+
+```css
+article > header > h2 {
+  /* ... */
+}
+```
+
+Hyvä:
+
+```css
+.contract > header > h2 {
+  /* ... */
+}
+```
+
 ### Markdown
 
 Markdown kirjoitetaan [CommonMark](https://commonmark.org/)-spesifikaation mukaisesti.
